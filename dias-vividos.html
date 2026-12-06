@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Cuántos días llevas vivo? Calculadora de días vividos | ChambaMax®</title>
+    <meta name="description" content="Pon tu fecha de nacimiento y descubre cuántos días llevas vivo, en qué día de la semana naciste, cuánto falta para tu cumpleaños y cuándo cumples 10,000 días.">
+    <meta property="og:title" content="¿Cuántos días llevas vivo? | ChambaMax®">
+    <meta property="og:description" content="Pon tu fecha de nacimiento y descubre cuántos días llevas en este mundo.">
+    <meta property="og:url" content="https://chambamax.com/dias-vividos.html">
+
+    <link rel="icon" href="https://lonso.net/chambamax/img/favicon.ico" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+        .chamba-yellow { color: #FBBF24; }
+        input:focus { border-color: #FBBF24 !important; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25); outline: none; }
+        .num { font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body class="bg-white text-slate-900">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="/" class="flex items-center gap-2">
+                    <img src="https://lonso.net/chambamax/img/logo_chambamax.png" alt="ChambaMax Logo" class="h-10 w-auto">
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="/#inicio" class="text-sm font-bold uppercase tracking-wider hover:text-amber-500 transition-colors">Inicio</a>
+                    <a href="/buscar.html" class="text-sm font-bold uppercase tracking-wider hover:text-amber-500 transition-colors">Buscar chambeador</a>
+                    <a href="https://t.me/chambamax_bot" target="_blank" class="bg-amber-500 text-black px-6 py-2 rounded-full text-sm font-black hover:bg-black hover:text-white transition-all shadow-lg flex items-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i> SOY TRABAJADOR
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="pt-40 pb-16 px-6 bg-slate-900 text-white text-center">
+        <h1 class="text-4xl md:text-6xl font-black italic uppercase leading-none mb-4">
+            ¿CUÁNTOS <span class="chamba-yellow">DÍAS</span> LLEVAS VIVO?
+        </h1>
+        <p class="text-slate-300 font-bold max-w-xl mx-auto">Pon tu fecha de nacimiento y te decimos cuántos días llevas en este mundo.</p>
+    </header>
+
+    <main class="px-6 py-14">
+        <div class="max-w-2xl mx-auto">
+
+            <!-- Formulario -->
+            <form id="form" class="bg-slate-50 border border-slate-100 rounded-3xl p-6 md:p-8 shadow-sm">
+                <label for="nac" class="block text-xs font-black uppercase tracking-widest text-slate-500 mb-3">Tu fecha de nacimiento</label>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input id="nac" type="date" required
+                        class="flex-1 text-lg font-bold px-5 py-4 rounded-2xl border-2 border-slate-200 bg-white">
+                    <button type="submit"
+                        class="bg-amber-500 text-black px-8 py-4 rounded-2xl font-black uppercase hover:bg-black hover:text-white transition-all shadow-lg flex items-center justify-center gap-2">
+                        <i data-lucide="calculator" class="w-5 h-5"></i> Calcular
+                    </button>
+                </div>
+                <p id="error" class="hidden mt-3 text-sm font-bold text-red-600"></p>
+                <p class="mt-4 text-xs text-slate-400 flex items-center gap-2">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i> El cálculo se hace en tu teléfono o computadora. Tu fecha no se guarda ni se envía a ningún lado.
+                </p>
+            </form>
+
+            <!-- Resultado -->
+            <section id="resultado" class="hidden mt-10" aria-live="polite">
+                <div class="bg-slate-900 text-white rounded-3xl p-8 md:p-10 text-center shadow-xl">
+                    <p class="text-xs font-black uppercase tracking-widest text-slate-400 mb-2">Hoy llevas</p>
+                    <p class="num text-6xl md:text-8xl font-black chamba-yellow leading-none" id="dias">0</p>
+                    <p class="text-2xl font-black uppercase italic mt-2">días vivo</p>
+                    <p class="text-slate-300 font-bold mt-4" id="edad"></p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 text-center">
+                        <p class="num text-2xl font-black" id="semanas"></p>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">semanas</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 text-center">
+                        <p class="num text-2xl font-black" id="meses"></p>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">meses</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 text-center">
+                        <p class="num text-2xl font-black" id="horas"></p>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">horas aprox.</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 text-center">
+                        <p class="num text-2xl font-black" id="latidos"></p>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">latidos aprox.</p>
+                    </div>
+                </div>
+
+                <ul class="mt-6 space-y-3">
+                    <li class="flex items-start gap-3 bg-white border border-slate-100 rounded-2xl p-4">
+                        <i data-lucide="calendar-days" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+                        <span class="font-bold" id="diaSemana"></span>
+                    </li>
+                    <li class="flex items-start gap-3 bg-white border border-slate-100 rounded-2xl p-4">
+                        <i data-lucide="cake" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+                        <span class="font-bold" id="cumple"></span>
+                    </li>
+                    <li class="flex items-start gap-3 bg-white border border-slate-100 rounded-2xl p-4">
+                        <i data-lucide="trophy" class="w-5 h-5 text-amber-500 shrink-0 mt-0.5"></i>
+                        <span class="font-bold" id="hito"></span>
+                    </li>
+                </ul>
+
+                <div class="flex flex-col sm:flex-row gap-3 mt-8">
+                    <a id="whats" target="_blank" rel="noopener"
+                        class="flex-1 bg-green-500 text-white px-6 py-4 rounded-2xl font-black uppercase text-center hover:bg-green-600 transition-all shadow-lg flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i> Compartir por WhatsApp
+                    </a>
+                    <button id="otra" type="button"
+                        class="flex-1 bg-white border-2 border-slate-200 px-6 py-4 rounded-2xl font-black uppercase hover:border-black transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-5 h-5"></i> Calcular otra fecha
+                    </button>
+                </div>
+            </section>
+
+            <!-- Liga al portal -->
+            <div class="mt-14 bg-amber-50 border border-amber-100 rounded-3xl p-6 md:p-8 text-center">
+                <p class="text-lg font-black uppercase italic">¿Y cuántos de esos días has chambeado?</p>
+                <p class="text-slate-600 font-bold mt-2">En ChambaMax encuentras trabajadores cerca de ti o consigues chamba real.</p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center mt-5">
+                    <a href="/buscar.html" class="bg-black text-white px-6 py-3 rounded-full font-black uppercase text-sm hover:bg-amber-500 hover:text-black transition-all">Buscar un chambeador</a>
+                    <a href="/#formulario" class="bg-amber-500 text-black px-6 py-3 rounded-full font-black uppercase text-sm hover:bg-black hover:text-white transition-all">Quiero chamba</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie -->
+    <footer class="py-16 px-6 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-12 items-start">
+            <div class="space-y-4">
+                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 italic">Sitio Patrocinado por</p>
+                <a href="https://ipviasatelite.com/planes/" target="_blank" class="block">
+                    <img src="https://ipviasatelite.com/planes/img/logo%20satelital%20ciberall.png" alt="Ciberall" class="h-12 w-auto grayscale hover:grayscale-0 transition-all opacity-60 hover:opacity-100">
+                </a>
+                <p class="text-[10px] text-slate-400 font-bold uppercase italic">Ciberall® Internet Satelital</p>
+            </div>
+            <div class="text-center">
+                <img src="https://lonso.net/chambamax/img/logo_chambamax.png" alt="ChambaMax" class="h-16 w-auto mx-auto opacity-40 mb-4">
+                <p class="text-[10px] font-bold text-slate-300 uppercase tracking-[0.5em]">Portal para conseguir Chamba</p>
+            </div>
+            <div class="md:text-right space-y-4">
+                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 italic">Desarrollo y Edición</p>
+                <a href="http://www.lonso.net" target="_blank" class="inline-flex items-center gap-3 group">
+                    <span class="font-black text-slate-400 group-hover:text-black transition-colors uppercase italic text-xs">Studio Lonso</span>
+                    <img src="https://lonso.net/imagenes/new/logo-lonso-salamandra.png" alt="Studio Lonso" class="h-10 w-auto grayscale hover:grayscale-0 transition-all group-hover:opacity-100 opacity-60">
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        const DIA = 86400000;
+        const $ = (id) => document.getElementById(id);
+        const fmt = (n) => Math.floor(n).toLocaleString('es-MX');
+        const DIAS_SEM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+        const fechaLarga = (d) => d.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+        // Fechas en UTC a medianoche para que el horario de verano no mueva la cuenta
+        const hoyUTC = () => { const h = new Date(); return Date.UTC(h.getFullYear(), h.getMonth(), h.getDate()); };
+        const leer = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
+
+        const nac = $('nac');
+        nac.max = new Date(hoyUTC()).toISOString().slice(0, 10);
+        nac.min = '1900-01-01';
+
+        function error(msg) { $('error').textContent = msg; $('error').classList.toggle('hidden', !msg); }
+
+        function contar(el, fin) {
+            const t0 = performance.now(), dur = 900;
+            (function paso(t) {
+                const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+                el.textContent = fmt(fin * e);
+                if (p < 1) requestAnimationFrame(paso);
+            })(t0);
+        }
+
+        function calcular(valor) {
+            const n = leer(valor), hoy = hoyUTC();
+            if (isNaN(n)) return error('Escribe una fecha válida.');
+            if (n > hoy) return error('Esa fecha todavía no llega. Revisa el año.');
+            if (n < Date.UTC(1900, 0, 1)) return error('Pon una fecha a partir de 1900.');
+            error('');
+
+            const dn = new Date(n), dh = new Date(hoy);
+            const dias = Math.round((hoy - n) / DIA);
+
+            // Edad exacta en años, meses y días
+            let a = dh.getUTCFullYear() - dn.getUTCFullYear();
+            let m = dh.getUTCMonth() - dn.getUTCMonth();
+            let d = dh.getUTCDate() - dn.getUTCDate();
+            if (d < 0) { m--; d += new Date(Date.UTC(dh.getUTCFullYear(), dh.getUTCMonth(), 0)).getUTCDate(); }
+            if (m < 0) { a--; m += 12; }
+            const plural = (x, s, p) => x + ' ' + (x === 1 ? s : p);
+
+            contar($('dias'), dias);
+            $('edad').textContent = 'Tienes ' + plural(a, 'año', 'años') + ', ' + plural(m, 'mes', 'meses') + ' y ' + plural(d, 'día', 'días') + '.';
+            $('semanas').textContent = fmt(dias / 7);
+            $('meses').textContent = fmt(a * 12 + m);
+            $('horas').textContent = fmt(dias * 24);
+            $('latidos').textContent = fmt(dias * 24 * 60 * 80);
+
+            $('diaSemana').textContent = 'Naciste un ' + DIAS_SEM[dn.getUTCDay()] + ', el ' + fechaLarga(dn) + '.';
+
+            // Próximo cumpleaños (29 de febrero se festeja el 28 en años no bisiestos)
+            const proxCumple = (anio) => {
+                let c = Date.UTC(anio, dn.getUTCMonth(), dn.getUTCDate());
+                if (new Date(c).getUTCMonth() !== dn.getUTCMonth()) c = Date.UTC(anio, 1, 28);
+                return c;
+            };
+            let c = proxCumple(dh.getUTCFullYear());
+            if (c < hoy) c = proxCumple(dh.getUTCFullYear() + 1);
+            const falta = Math.round((c - hoy) / DIA);
+            $('cumple').textContent = falta === 0
+                ? '¡Hoy es tu cumpleaños! Felicidades. 🎉'
+                : 'Faltan ' + plural(falta, 'día', 'días') + ' para tu cumpleaños número ' + (new Date(c).getUTCFullYear() - dn.getUTCFullYear()) + ' (' + DIAS_SEM[new Date(c).getUTCDay()] + ').';
+
+            // Siguiente número redondo de días
+            const hitos = [1000, 5000, 10000, 15000, 20000, 25000, 30000, 35000, 40000];
+            const sig = hitos.find((h) => h > dias);
+            const ant = [...hitos].reverse().find((h) => h <= dias);
+            if (dias === ant) {
+                $('hito').textContent = '¡Hoy cumples ' + fmt(ant) + ' días de vida! 🎉';
+            } else if (sig) {
+                $('hito').textContent = 'Cumples ' + fmt(sig) + ' días el ' + fechaLarga(new Date(n + sig * DIA)) + ' (faltan ' + fmt(sig - dias) + ').';
+            } else {
+                $('hito').textContent = 'Ya pasaste los 40,000 días. ¡Toda una vida!';
+            }
+
+            const texto = '¡Llevo ' + fmt(dias) + ' días vivo! 🎂 ¿Y tú cuántos llevas? Calcúlalo aquí: https://chambamax.com/dias-vividos.html';
+            $('whats').href = 'https://wa.me/?text=' + encodeURIComponent(texto);
+
+            $('resultado').classList.remove('hidden');
+            $('resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        $('form').addEventListener('submit', (e) => { e.preventDefault(); calcular(nac.value); });
+        $('otra').addEventListener('click', () => { $('resultado').classList.add('hidden'); nac.value = ''; nac.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        lucide.createIcons();
+    })();
+    </script>
+</body>
+</html>
