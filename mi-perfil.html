@@ -139,7 +139,7 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:10px 0 40px}
 
   <div class="card" id="premiumCard">
     <h2>Premium <span class="estado" id="estadoPremium"></span></h2>
-    <p style="margin:0">Tu página completa: <b>fotos de tus trabajos</b> (hasta 12), <b>tu frase</b> y la insignia <b>⭐ Premium</b>. Además <b>sales primero en las búsquedas</b> de tu zona y muy pronto tienes tu correo <b>tu-apodo@chambamax.com</b>.</p>
+    <p style="margin:0">Tu página completa: <b>fotos de tus trabajos</b> (hasta 12), <b>tu frase</b> y la insignia <b>⭐ Premium</b>. Además <b>sales primero en las búsquedas</b> de tu zona y tienes tu correo <b>tu-apodo@chambamax.com</b>.</p>
     <div id="pagar">
       <div class="row">
         <a class="btn dark stripe" data-base="https://buy.stripe.com/eVq3cw5v131e0JYgr3cjS0g">$149 al mes con tarjeta</a>
@@ -148,6 +148,16 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:10px 0 40px}
       </div>
       <p style="font-size:13px;opacity:.75;margin:10px 0 0">Precios con IVA incluido. En OXXO se activa al día hábil siguiente.</p>
     </div>
+  </div>
+
+  <div class="card" id="correoCard">
+    <h2>✉️ Tu correo <span id="correoDir"></span> <span class="estado" id="correoEstado"></span></h2>
+    <p style="margin:0" id="correoTxt"></p>
+    <form id="fCorreo" hidden>
+      <label>¿A qué correo te lo reenviamos? <small>Tu correo personal (Gmail, Hotmail…). Ahí te llega todo lo que manden a tu correo de ChambaMax.</small><input id="correoDestino" type="email" autocomplete="email" maxlength="120" placeholder="tucorreo@gmail.com"></label>
+      <div class="row"><button class="btn dark" id="bCorreo">Activar mi correo</button><button class="btn line" type="button" id="bQuitarCorreo" hidden>Quitar</button></div>
+    </form>
+    <p class="msg" id="mCorreo" role="status"></p>
   </div>
 
   <div class="card">
@@ -245,9 +255,30 @@ function pintar(p){
   $('ligaPost').textContent=p.url?'chambamax.com/'+ap:'(primero guarda tu apodo)';
   $('fbPost').href=p.url?'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(p.url):'#';
   $('waCaptura').href='https://wa.me/'+BOT+'?text='+encodeURIComponent('Hola, ya publiqué mi página '+(p.url||'')+' con #ChambaMax. Te mando la captura para mi mes Premium de regalo.');
+  pintarCorreo(p);
   var ev=$('estadoVerif');
   if(p.verificado){ev.textContent='✅ Verificado';ev.className='estado ok';$('verifTxt').textContent='Tu identidad ya está verificada. En tu página aparece la insignia.'}else{ev.textContent='Pendiente';ev.className='estado'}
 }
+function pintarCorreo(p){
+  var c=p.correo||{},dir=c.direccion||'tu-apodo@chambamax.com',est=$('correoEstado'),txt=$('correoTxt');
+  $('correoDir').textContent=dir;$('fCorreo').hidden=true;$('bQuitarCorreo').hidden=!c.destino;
+  if(!c.disponible){est.textContent='Muy pronto';est.className='estado';txt.textContent='Muy pronto los chambeadores Premium tendrán su correo con su apodo, para dar una imagen más profesional.';return}
+  if(!p.premium){est.textContent='Premium';est.className='estado pre';txt.textContent='Con Premium tienes tu correo '+dir+': lo que te manden te llega a tu correo personal. Da una imagen más profesional con tus clientes.';return}
+  if(!p.apodo){est.textContent='';txt.textContent='Primero guarda tu apodo arriba: tu correo se arma con él.';return}
+  $('fCorreo').hidden=false;
+  if(c.destino&&!$('correoDestino').value)$('correoDestino').value=c.destino;
+  if(c.estado==='activo'){est.textContent='✅ Activo';est.className='estado ok';txt.innerHTML='Todo lo que manden a <b></b> te llega a <b></b>. Ponlo en tus tarjetas y en tus redes.';txt.querySelectorAll('b')[0].textContent=dir;txt.querySelectorAll('b')[1].textContent=c.destino;$('bCorreo').textContent='Cambiar correo'}
+  else if(c.estado==='pendiente'){est.textContent='Falta confirmar';est.className='estado pre';txt.innerHTML='Te llegó un correo de <b>Cloudflare</b> (viene en inglés) a <b></b>. Ábrelo y dale clic en <b>Verify email address</b>. Luego recarga esta página. Si no lo ves, revisa en Spam o Promociones.';txt.querySelectorAll('b')[1].textContent=c.destino;$('bCorreo').textContent='Volver a mandar'}
+  else if(c.estado==='pausado'){est.textContent='Pausado';est.className='estado';txt.textContent='Tu correo está pausado porque tu Premium venció. Renueva y se activa solo.'}
+  else{est.textContent='';est.className='estado';txt.textContent='Activa tu correo '+dir+' y recibe en tu correo personal lo que te manden ahí.';$('bCorreo').textContent='Activar mi correo'}
+}
+$('fCorreo').onsubmit=function(e){
+  e.preventDefault();$('bCorreo').disabled=true;msg($('mCorreo'),'Activando…');
+  api('PUT','/yo/correo',{email:$('correoDestino').value}).then(function(d){pintar(d.perfil);msg($('mCorreo'),d.perfil.correo.estado==='activo'?'¡Listo!':'Revisa tu correo para confirmarlo.','ok');gtag('event','correo_activado')})
+  .catch(function(err){msg($('mCorreo'),err.message,'err')}).then(function(){$('bCorreo').disabled=false});
+};
+$('bQuitarCorreo').onclick=function(){if(!confirm('¿Quitar tu correo de ChambaMax? Dejarás de recibir lo que te manden ahí.'))return;
+  api('DELETE','/yo/correo').then(function(d){$('correoDestino').value='';pintar(d.perfil);msg($('mCorreo'),'Quitado.','ok')}).catch(function(err){msg($('mCorreo'),err.message,'err')})};
 function sugerir(nombre){
   return nombre.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().split(/\s+/).slice(0,2).join('-').replace(/[^a-z0-9-]/g,'').slice(0,30);
 }
