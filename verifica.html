@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verifica a tu vendedor ChambaMax®</title>
+<meta name="description" content="Comprueba que la persona que te visita es un vendedor ChambaMax activo.">
+<link rel="icon" href="https://lonso.net/chambamax/img/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Outfit,system-ui,sans-serif;background:linear-gradient(160deg,#1747a6,#0c2a6b);color:#0f1b3d;min-height:100vh;display:grid;grid-template-columns:minmax(0,440px);justify-content:center;align-content:center;padding:20px}
+.card{background:#fff;border-radius:28px;max-width:440px;width:100%;padding:28px;text-align:center;box-shadow:0 20px 50px #0005}
+img{width:76px;height:76px}h1{font-size:28px;margin:10px 0 6px}
+.res{border-radius:18px;padding:18px;margin:18px 0;font-weight:800;font-size:20px}
+.ok{background:#e3f6ea;color:#0f7a3a}.bad{background:#fdecec;color:#9b1c1c}
+.res small{display:block;font-weight:600;font-size:15px;margin-top:6px;color:#334}
+form{display:flex;gap:8px;margin-top:10px}input{flex:1;min-width:0;font:inherit;font-size:18px;padding:12px;border-radius:14px;border:2px solid #cfd9ee;text-transform:uppercase}
+button{font:inherit;font-weight:900;border:0;border-radius:14px;background:#fbbf24;padding:0 18px;cursor:pointer}
+p.note{font-size:15px;color:#445;margin:14px 0 0}
+a{color:#1747a6;font-weight:800}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="https://lonso.net/chambamax/img/logo_chambamax.png" alt="ChambaMax">
+  <h1>Verifica a tu vendedor</h1>
+  <div id="res" class="res" hidden></div>
+  <form id="f"><input id="c" placeholder="V-0000" aria-label="Número de vendedor" autocomplete="off"><button>Verificar</button></form>
+  <p class="note"><b>Un vendedor ChambaMax nunca te pide dinero.</b> Pagas solo a la cuenta de STUDIO LONSO, S.A.S. que aparece en tu cotización formal. Pídele su INE para confirmar su nombre.</p>
+  <p class="note">¿Dudas? <a href="https://wa.me/525642472573?text=Hola%2C%20quiero%20verificar%20a%20un%20vendedor%20de%20ChambaMax">Escríbenos por WhatsApp</a></p>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+function ver(c){
+  c=(c||'').toUpperCase().replace(/\s/g,'');if(/^\d+$/.test(c))c='V-'+c.padStart(4,'0');if(/^V\d+$/.test(c))c='V-'+c.slice(1);
+  var r=$('res');r.hidden=false;r.className='res';r.textContent='Verificando…';
+  if(!/^V-\d{3,5}$/.test(c)){r.className='res bad';r.textContent='Escribe un número como V-0012.';return}
+  fetch('https://solicitud.ipviasatelite.net/api/vendedor/valida?c='+encodeURIComponent(c)).then(function(x){return x.json()}).then(function(d){
+    r.innerHTML='';var s=document.createElement('small');
+    if(d&&d.ok){r.className='res ok';r.append('✓ Vendedor activo: '+d.nombre);s.textContent='Número '+d.codigo+' · Vendedor independiente ChambaMax'}
+    else{r.className='res bad';r.append('✗ '+c+' no es un vendedor activo');s.textContent='No le entregues datos ni dinero. Escríbenos para reportarlo.'}
+    r.append(s)}).catch(function(){r.className='res bad';r.textContent='No pudimos verificar ahora. Intenta de nuevo o escríbenos.'});
+}
+$('f').addEventListener('submit',function(e){e.preventDefault();ver($('c').value)});
+var q=new URLSearchParams(location.search).get('v');if(q){$('c').value=q;ver(q)}
+</script>
+</body>
+</html>

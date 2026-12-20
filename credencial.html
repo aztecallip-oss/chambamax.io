@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Credencial de vendedor ChambaMax®</title>
+<link rel="icon" href="https://lonso.net/chambamax/img/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Outfit,system-ui,sans-serif;background:#0b1530;min-height:100vh;display:grid;grid-template-columns:minmax(0,380px);justify-content:center;align-content:center;padding:18px;color:#fff}
+.card{width:100%;max-width:380px;border-radius:30px;overflow:hidden;background:#fff;color:#0f1b3d;box-shadow:0 20px 60px #0008}
+.top{background:linear-gradient(160deg,#1747a6,#0c2a6b);color:#fff;padding:22px;text-align:center}
+.top img{width:70px;height:70px;border-radius:50%;background:#fff;padding:3px}
+.top b{display:block;font-size:26px;font-weight:900;margin-top:6px}
+.role{display:inline-block;background:#fbbf24;color:#1b1300;font-weight:900;border-radius:999px;padding:6px 16px;margin-top:10px}
+.body{padding:20px;text-align:center}
+.name{font-size:30px;font-weight:900;margin:0}.code{font-size:22px;font-weight:800;color:#1747a6;margin:2px 0 14px}
+#qr{display:inline-block;padding:10px;background:#fff;border-radius:14px;border:2px solid #e1e8f5}#qr img{display:block;width:190px;height:190px}
+.small{font-size:14px;color:#445;margin:12px 0 0;line-height:1.35}
+.err{padding:30px;text-align:center}
+form{display:flex;gap:8px;margin-top:12px}input{flex:1;min-width:0;font:inherit;font-size:18px;padding:12px;border-radius:14px;border:2px solid #cfd9ee;text-transform:uppercase}button{font:inherit;font-weight:900;border:0;border-radius:14px;background:#fbbf24;padding:0 16px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top"><img src="https://lonso.net/chambamax/img/logo_chambamax.png" alt=""><b>ChambaMax</b><span class="role">Vendedor independiente</span></div>
+  <div class="body" id="b">
+    <p class="small">Escribe tu número de vendedor para generar tu credencial.</p>
+    <form id="f"><input id="c" placeholder="V-0000"><button>Generar</button></form>
+  </div>
+</div>
+<script>
+var b=document.getElementById('b');
+function gen(c){
+  c=(c||'').toUpperCase().replace(/\s/g,'');if(/^V\d+$/.test(c))c='V-'+c.slice(1);
+  fetch('https://solicitud.ipviasatelite.net/api/vendedor/valida?c='+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(d){
+    if(!d||!d.ok){b.innerHTML='<p class="err">Ese número no corresponde a un vendedor activo.</p>';return}
+    var url='https://chambamax.com/verifica.html?v='+encodeURIComponent(d.codigo);
+    var q=qrcode(0,'M');q.addData(url);q.make();
+    b.innerHTML='';var n=document.createElement('p');n.className='name';n.textContent=d.nombre;
+    var k=document.createElement('p');k.className='code';k.textContent=d.codigo;
+    var w=document.createElement('div');w.id='qr';w.innerHTML=q.createImgTag(6,0);
+    var s=document.createElement('p');s.className='small';s.innerHTML='Escanea para verificar en chambamax.com<br><b>Nunca te pediré dinero:</b> pagas solo a la cuenta de STUDIO LONSO, S.A.S. de tu cotización.';
+    b.append(n,k,w,s);history.replaceState(null,'','?v='+d.codigo);
+  }).catch(function(){b.innerHTML='<p class="err">No pudimos generar la credencial. Intenta de nuevo.</p>'});
+}
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();gen(document.getElementById('c').value)});
+var q0=new URLSearchParams(location.search).get('v');if(q0)gen(q0);
+</script>
+</body>
+</html>
