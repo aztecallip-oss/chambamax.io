@@ -343,7 +343,7 @@ footer .fine{grid-column:1/-1;text-align:center;font-size:13px;opacity:.8;margin
         <span class="name">Estándar</span>
         <p class="big">$0</p>
         <span class="unit">Sin costo</span>
-        <ul><li>Tu perfil con lo que sabes hacer</li><li>Apareces en las búsquedas de tu zona</li><li>Te contactan por WhatsApp</li></ul>
+        <ul><li>Tu página chambamax.com/tu-apodo con tu mini currículum</li><li>Apareces en las búsquedas de tu zona</li><li>Te contactan por WhatsApp</li></ul>
         <a class="btn" href="#historia">Regístrate gratis</a>
       </article>
       <article class="plan prem">
@@ -351,7 +351,7 @@ footer .fine{grid-column:1/-1;text-align:center;font-size:13px;opacity:.8;margin
         <span class="name">Premium</span>
         <p class="big">$149<sup>MXN/mes</sup></p>
         <span class="unit">o $1,490 al año (2 meses gratis)</span>
-        <ul><li>Todo lo del Estándar</li><li>Insignia de perfil verificado (revisamos tu INE)</li><li>Sales primero en las búsquedas</li><li>Fotos de tus trabajos y reseñas</li></ul>
+        <ul><li>Todo lo del Estándar</li><li>Insignia de perfil verificado (revisamos tu INE)</li><li>Sales primero en las búsquedas</li><li>Hasta 12 fotos de tus trabajos</li><li>Tu correo tu-apodo@chambamax.com (muy pronto)</li></ul>
         <div class="paybtns">
           <a class="btn dark stripe" href="https://buy.stripe.com/eVq3cw5v131e0JYgr3cjS0g">$149 al mes con tarjeta</a>
           <a class="btn dark stripe" href="https://buy.stripe.com/00wcN6e1x1Xa50eeiVcjS0f">$1,490 al año · tarjeta u OXXO</a>
@@ -515,7 +515,7 @@ footer .fine{grid-column:1/-1;text-align:center;font-size:13px;opacity:.8;margin
   <div class="wrap">
     <div><b>Contáctanos</b><a href="https://wa.me/525642472573">WhatsApp 56 4247 2573</a><a href="https://t.me/chambamax_bot">Telegram</a></div>
     <div><b>ChambaMax</b><a href="https://chambamax.com/buscar.html">Buscar chambeadores</a><a href="#historia">Registrarme</a><a href="https://chambamax.com/dias-vividos.html">¿Cuántos días llevas vivo?</a></div>
-    <div><b>Más de ChambaMax</b><a href="/transportadores.html">Transportadores</a><a href="/instaladores.html">Instaladores</a><a href="/vendedores.html">Vendedores</a><a href="/pos.html">Punto de venta</a><a href="/emprendedor-wifi.html">Emprende con Wi-Fi</a><a href="/aliados-wisp.html">Aliados WISP</a><a href="/carwash.html">Car wash a domicilio</a></div>
+    <div><b>Más de ChambaMax</b><a href="/transportadores.html">Transportadores</a><a href="/instaladores.html">Instaladores</a><a href="/vendedores.html">Vendedores</a><a href="/pos.html">Punto de venta</a><a href="/emprendedor-wifi.html">Emprende con Wi-Fi</a><a href="/aliados-wisp.html">Aliados WISP</a><a href="/carwash.html">Car wash a domicilio</a><a href="/mi-perfil.html">Mi perfil</a></div>
     <div><b>Legal</b><a href="https://chambamax.com/anuncio-privacidad.html">Aviso de privacidad</a><a href="https://chambamax.com/contrato.html">Contrato</a></div>
     <div><b>Síguenos</b><a href="https://www.facebook.com/portal.chambamax/">Facebook</a><a href="https://www.instagram.com/chambamax/">Instagram</a><a href="https://www.tiktok.com/@chambamax">TikTok</a></div>
     <p class="fine">ChambaMax® · Desarrollo y edición Studio Lonso · Potenciado por CiberALL</p>
@@ -559,21 +559,23 @@ $('f').addEventListener('submit',async e=>{
   if(v('oficio')==='otro'&&!v('otro')){say('Cuéntanos cuál es tu oficio.','err');$('otro').focus();return}
   if(!$('priv').checked){say('Acepta el aviso de privacidad para registrarte.','err');$('priv').focus();return}
   const b=$('enviar');b.disabled=true;b.textContent='Enviando…';
-  const d={full_name:v('nombre'),phone:tel,city:v('zona'),oficio:v('oficio'),oficio_other_text:v('oficio')==='otro'?v('otro'):'',bio:v('historiaTxt')};
+  const d={full_name:v('nombre'),phone:tel,city:v('zona'),oficio:v('oficio'),oficio_other_text:v('oficio')==='otro'?v('otro'):'',bio:v('historiaTxt')};try{const rf=localStorage.getItem('cmx_vendedor');if(rf)d.ref=rf}catch(_){}
   const loc=await ubic(8000);if(loc){d.lat=loc.lat;d.lon=loc.lon}
   let ok=false,err='';
   try{const r=await fetch('https://api.chambamax.com/api/workers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});ok=r.ok;if(!ok){try{err=(await r.json()).error||''}catch(_){}}}catch(_){}
   try{const fd=new FormData();fd.append('Nombre',d.full_name);fd.append('WhatsApp',tel);fd.append('Oficio',d.oficio+(d.oficio_other_text?' ('+d.oficio_other_text+')':''));fd.append('Zona',d.city);fd.append('Historia',d.bio);fd.append('Origen','portada nueva');fetch('https://formspree.io/f/mlgwgywa',{method:'POST',headers:{Accept:'application/json'},body:fd}).catch(()=>{})}catch(_){}
   b.disabled=false;b.textContent='Registrarme gratis';
-  if(ok){say('¡Listo! Ya estás en ChambaMax. Desde hoy apareces cuando alguien de tu zona busca tu oficio.','ok');$('f').reset();$('otroBox').hidden=true;if(window.gtag)gtag('event','registro_chambeador',{oficio:d.oficio})}
+  if(ok){say('¡Listo! Ya estás en ChambaMax. Ahora arma tu página chambamax.com/tu-apodo: te mandamos al portal en unos segundos.','ok');setTimeout(function(){location.href='/mi-perfil.html'},4500);$('f').reset();$('otroBox').hidden=true;if(window.gtag)gtag('event','registro_chambeador',{oficio:d.oficio})}
   else say((err||'No pudimos guardar tu registro.')+' Intenta de nuevo o regístrate por WhatsApp al 56 4247 2573.','err');
 });
 }
 </script>
 <script>
 (function(){
-  var q=new URLSearchParams(location.search), v=(q.get('v')||'').toUpperCase().trim();
-  if(/^V-\d{1,6}$/.test(v)){try{localStorage.setItem('cmx_vendedor',v)}catch(e){}}
+  // ?v= puede ser un vendedor (V-0003) o el apodo de un chambeador que recomienda.
+  var q=new URLSearchParams(location.search), v=(q.get('v')||'').trim();
+  v=/^v-\d{1,6}$/i.test(v)?v.toUpperCase():v.toLowerCase();
+  if(/^(V-\d{1,6}|[a-z0-9][a-z0-9-]{1,28}[a-z0-9])$/.test(v)){try{localStorage.setItem('cmx_vendedor',v)}catch(e){}}
   else{try{v=localStorage.getItem('cmx_vendedor')||''}catch(e){v=''}}
   if(v){document.querySelectorAll('a.stripe').forEach(function(a){a.href=a.href.split('?')[0]+'?client_reference_id='+encodeURIComponent(v)})}
   document.querySelectorAll('a.stripe').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','begin_checkout',{item_name:a.textContent.trim(),vendedor:v||'ninguno'})})});

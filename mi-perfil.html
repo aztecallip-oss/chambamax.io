@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi perfil | ChambaMax</title>
+<meta name="description" content="Arma tu página chambamax.com/tu-apodo con tu mini currículum, fotos de tus trabajos y botón de WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://chambamax.com/mi-perfil.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EKZW6NRNXQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EKZW6NRNXQ');</script>
+<style>
+:root{--blue:#1747a6;--deep:#0c2a6b;--teal:#13a89e;--orange:#f07c14;--yellow:#fbbf24;--wa:#25d366;--soft:#eef3fb;--ink:#0f1b3d;--line:#cfd9ee;--red:#c62828}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif}
+header{background:var(--blue);color:#fff;padding:12px 0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header a{color:#fff;text-decoration:none;font-weight:900;font-size:20px}
+header button{background:none;border:2px solid #fff;color:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-weight:800;cursor:pointer}
+h1{font-size:30px;line-height:1.1;margin:22px 0 6px;font-weight:900}
+h2{font-size:21px;margin:0 0 6px;font-weight:900}
+.lead{margin:0 0 10px;font-size:17px}
+.card{background:#fff;border-radius:24px;padding:22px;margin:16px 0;box-shadow:0 10px 26px #0c2a6b14}
+label{display:grid;gap:6px;font-weight:800;margin-top:14px}
+label small{font-weight:600;opacity:.7}
+input,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);width:100%;min-width:0}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.pref{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.pref span{padding:0 4px 0 12px;font-weight:800;color:var(--blue);white-space:nowrap}
+.pref input{border:0;border-radius:0;padding-left:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:0;background:var(--yellow);color:#1b1300;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
+.btn.wa{background:var(--wa);color:#05290f}.btn.dark{background:var(--deep);color:#fff}.btn.line{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.msg{margin-top:10px;font-weight:700}.msg.err{color:var(--red)}.msg.ok{color:#08665f}
+.codigo{font-size:44px;font-weight:900;letter-spacing:6px;text-align:center;background:var(--soft);border-radius:18px;padding:10px;margin:12px 0}
+.avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;background:var(--soft);display:grid;place-items:center;font-size:48px;border:4px solid #fff;box-shadow:0 6px 18px #0c2a6b26}
+.fotorow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.galeria figure{margin:0;position:relative}
+.galeria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.galeria figcaption{font-size:13px;margin-top:2px}
+.galeria button{position:absolute;top:6px;right:6px;background:#000a;color:#fff;border:0;border-radius:999px;width:32px;height:32px;font-size:18px;cursor:pointer}
+.liga{display:flex;gap:8px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px;font-weight:800;word-break:break-all}
+.estado{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;background:var(--soft)}
+.estado.ok{background:#d7f5ee;color:#08665f}.estado.pre{background:#ffe2c4;color:#8a3d00}
+.grapa{background:var(--deep);color:#fff}
+.grapa h2{color:var(--yellow);font-size:26px}
+.grapa .liga{background:#ffffff1a;color:#fff}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;text-align:center}
+.nums div{background:#ffffff14;border-radius:16px;padding:10px}.nums b{display:block;font-size:28px;color:var(--yellow)}
+ol{padding-left:22px;margin:8px 0 0}ol li{margin:4px 0}
+footer{text-align:center;font-size:13px;opacity:.7;padding:10px 0 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/">ChambaMax</a><button id="salir" hidden>Salir</button></div></header>
+<main class="wrap">
+
+<!-- Entrar -->
+<section id="vEntrar">
+  <h1>Tu página en ChambaMax</h1>
+  <p class="lead">Arma tu página <b>chambamax.com/tu-apodo</b> con tu mini currículum, fotos de tus trabajos y un botón para que te escriban por WhatsApp.</p>
+  <div class="card">
+    <h2>Entra con tu WhatsApp</h2>
+    <p style="margin:0">Usa el mismo número con el que te registraste. Sin contraseñas.</p>
+    <form id="fTel">
+      <label>Tu WhatsApp (10 dígitos)<input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="55 1234 5678" required></label>
+      <div class="row"><button class="btn dark" id="bTel">Quiero entrar</button></div>
+      <p class="msg err" id="mTel" role="alert"></p>
+    </form>
+    <div id="paso2" hidden>
+      <p style="margin:14px 0 0"><b>Manda este código</b> al WhatsApp de ChambaMax. Con el botón se escribe solo, nada más dale enviar:</p>
+      <div class="codigo" id="codigo"></div>
+      <a class="btn wa" id="waCodigo" href="#" target="_blank" rel="noopener" style="width:100%">Mandar código por WhatsApp</a>
+      <p class="msg" id="mEspera" role="status">Esperando tu mensaje… cuando lo mandes, esta página se abre sola.</p>
+    </div>
+  </div>
+  <p style="text-align:center">¿Todavía no estás en ChambaMax? <a href="/#historia"><b>Regístrate gratis</b></a></p>
+</section>
+
+<!-- Portal -->
+<section id="vPortal" hidden>
+  <h1 id="hola">Hola</h1>
+  <p class="lead" id="miLiga"></p>
+
+  <div class="card">
+    <h2>Tu foto</h2>
+    <div class="fotorow">
+      <div id="avatar" class="avatar" aria-hidden="true">🛠️</div>
+      <div>
+        <label class="btn line" style="margin:0">Cambiar foto<input type="file" accept="image/*" id="fPerfil" hidden></label>
+        <p class="msg" id="mFoto" role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <form class="card" id="fPerfilDatos">
+    <h2>Tu mini currículum</h2>
+    <label>Tu apodo para la página <small>Así queda tu liga. Letras, números y guiones.</small>
+      <div class="pref"><span>chambamax.com/</span><input id="apodo" required minlength="3" maxlength="30" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="juan-plomero"></div>
+    </label>
+    <p class="msg" id="mApodo"></p>
+    <label>Tu frase <small>Lo primero que leen. Ej. "Plomero con 15 años, llego el mismo día".</small><input id="titular" maxlength="90"></label>
+    <label>Zona donde trabajas<input id="zona" maxlength="100" placeholder="Texcoco, Chiconcuac, San Vicente…"></label>
+    <label>Años de experiencia<input id="anios" type="number" min="0" max="70" inputmode="numeric"></label>
+    <label>Lo que sabes hacer <small>Separa con comas. Ej. fugas, boiler, tinacos, drenaje</small><input id="habilidades" maxlength="400"></label>
+    <label>Horario <small>Ej. Lunes a sábado de 8 a 6</small><input id="horario" maxlength="120"></label>
+    <label>Cuéntanos de ti <small>Dónde aprendiste, qué trabajos has hecho, por qué te buscan.</small><textarea id="bio" maxlength="600"></textarea></label>
+    <label id="lRef">¿Quién te recomendó? <small>Su apodo o número de vendedor (V-…). Opcional.</small><input id="ref" maxlength="30" autocapitalize="none"></label>
+    <div class="row"><button class="btn dark" id="bGuardar">Guardar y publicar</button></div>
+    <p class="msg" id="mGuardar" role="status"></p>
+  </form>
+
+  <div class="card">
+    <h2>Fotos de tus trabajos</h2>
+    <p style="margin:0" id="fotosInfo"></p>
+    <div class="galeria" id="galeria"></div>
+    <label>Pie de foto (opcional)<input id="pie" maxlength="80" placeholder="Ej. Instalación de boiler en Texcoco"></label>
+    <div class="row"><label class="btn line" style="margin:0">Subir foto de un trabajo<input type="file" accept="image/*" id="fTrabajo" hidden></label></div>
+    <p class="msg" id="mTrabajo" role="status"></p>
+  </div>
+
+  <div class="card grapa" id="recomienda">
+    <h2>RECOMIENDA: te sale de a grapa y ganas una lana</h2>
+    <p style="margin:0">Invita a otros chambeadores con tu liga. Por cada uno que se haga <b>Premium</b> ganas <b>$50 al mes</b>. Con 3, tu Premium <b>te sale de a grapa</b>. Del 4º en adelante ya es <b>lana</b> para ti.</p>
+    <div class="liga" style="margin-top:12px"><span id="ligaRef"></span></div>
+    <div class="row">
+      <a class="btn wa" id="waRef" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+      <button class="btn line" id="copiarRef" type="button" style="background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff">Copiar liga</button>
+    </div>
+    <div class="nums"><div><b id="nReg">0</b>se registraron</div><div><b id="nPre">0</b>son Premium</div><div><b id="nLana">$0</b>al mes para ti</div></div>
+  </div>
+
+  <div class="card" id="premiumCard">
+    <h2>Premium <span class="estado" id="estadoPremium"></span></h2>
+    <p style="margin:0">Insignia de verificado, sales primero en las búsquedas, hasta 12 fotos de tus trabajos y muy pronto tu correo <b>tu-apodo@chambamax.com</b>.</p>
+    <div id="pagar">
+      <div class="row">
+        <a class="btn dark stripe" data-base="https://buy.stripe.com/eVq3cw5v131e0JYgr3cjS0g">$149 al mes con tarjeta</a>
+        <a class="btn dark stripe" data-base="https://buy.stripe.com/00wcN6e1x1Xa50eeiVcjS0f">$1,490 al año · tarjeta u OXXO</a>
+        <a class="btn line stripe" data-base="https://buy.stripe.com/dRm6oIf5B8ly78mfmZcjS0h">1 mes en OXXO ($149)</a>
+      </div>
+      <p style="font-size:13px;opacity:.75;margin:10px 0 0">Precios con IVA incluido. En OXXO se activa al día hábil siguiente.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎁 Tu primer mes Premium de a grapa</h2>
+    <p style="margin:0">Presume tu página y te regalamos un mes:</p>
+    <ol>
+      <li>Publica tu liga <b id="ligaPost"></b> en tu Facebook, TikTok, Instagram o estado de WhatsApp con <b>#ChambaMax</b>.</li>
+      <li>Déjala publicada al menos 24 horas.</li>
+      <li>Mándanos la captura por WhatsApp y te activamos tu mes.</li>
+    </ol>
+    <div class="row">
+      <a class="btn" id="fbPost" target="_blank" rel="noopener">Publicar en Facebook</a>
+      <a class="btn wa" id="waCaptura" target="_blank" rel="noopener">Ya publiqué: mandar captura</a>
+    </div>
+    <p style="font-size:13px;opacity:.75;margin:10px 0 0">Un mes de regalo por persona. Si ya eres Premium, se suma a tu tiempo.</p>
+  </div>
+
+  <div class="card">
+    <h2>Verifica que eres tú <span class="estado" id="estadoVerif"></span></h2>
+    <p style="margin:0" id="verifTxt">Muy pronto podrás verificarte con una foto de tu INE y una selfie desde tu celular. Los perfiles verificados dan más confianza y reciben más mensajes.</p>
+  </div>
+</section>
+</main>
+<footer>ChambaMax · <a href="/anuncio-privacidad.html">Aviso de privacidad</a></footer>
+
+<script>
+(function(){
+var API='https://api.chambamax.com/api/perfil', BOT='525642472573';
+var $=function(id){return document.getElementById(id)};
+var token=null, perfil=null, poll=null;
+try{token=localStorage.getItem('cmx_perfil_token')}catch(e){}
+var h=location.hash.match(/t=([a-f0-9]{48})/);
+if(h){token=h[1];guardarToken(token);history.replaceState(null,'',location.pathname)}
+function guardarToken(t){try{t?localStorage.setItem('cmx_perfil_token',t):localStorage.removeItem('cmx_perfil_token')}catch(e){}}
+function api(metodo,ruta,cuerpo){
+  return fetch(API+ruta,{method:metodo,headers:Object.assign({'Content-Type':'application/json'},token?{Authorization:'Bearer '+token}:{}),body:cuerpo?JSON.stringify(cuerpo):undefined})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(r.status===401){salir();throw new Error(d.error||'Vuelve a entrar.')}if(!r.ok)throw new Error(d.error||'Algo falló, intenta de nuevo.');return d})});
+}
+function msg(el,t,tipo){el.textContent=t||'';el.className='msg'+(tipo?' '+tipo:'')}
+function salir(){token=null;guardarToken(null);$('vPortal').hidden=true;$('vEntrar').hidden=false;$('salir').hidden=true}
+$('salir').onclick=function(){api('POST','/salir').catch(function(){}).then(salir)};
+
+// ---- entrar ----
+$('fTel').onsubmit=function(e){
+  e.preventDefault();msg($('mTel'));$('bTel').disabled=true;
+  api('POST','/entrar',{telefono:$('tel').value}).then(function(d){
+    $('codigo').textContent=d.codigo;$('waCodigo').href=d.wa;$('paso2').hidden=false;$('fTel').hidden=true;
+    gtag('event','perfil_codigo');
+    clearInterval(poll);var n=0;
+    poll=setInterval(function(){
+      if(++n>250){clearInterval(poll);msg($('mEspera'),'El código venció. Recarga la página para pedir otro.','err');return}
+      fetch(API+'/entrar/'+d.id+'?k='+d.k,{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
+        if(s.estado==='listo'){clearInterval(poll);token=s.token;guardarToken(token);cargar()}
+        else if(s.estado==='vencido'){clearInterval(poll);msg($('mEspera'),'El código venció. Recarga la página para pedir otro.','err')}
+        else if(s.estado==='usado'){clearInterval(poll);msg($('mEspera'),'Ya entraste con este código. Abre el enlace que te mandamos por WhatsApp.','ok')}
+      }).catch(function(){});
+    },4000);
+  }).catch(function(err){
+    msg($('mTel'),err.message,'err');
+  }).then(function(){$('bTel').disabled=false});
+};
+
+// ---- portal ----
+function pintar(p){
+  perfil=p;
+  $('vEntrar').hidden=true;$('vPortal').hidden=false;$('salir').hidden=false;
+  $('hola').textContent='Hola, '+p.nombre.split(' ')[0];
+  var liga=p.url?'chambamax.com/'+p.apodo:null;
+  $('miLiga').innerHTML=liga?'Tu página: <a href="'+p.url+'" target="_blank" rel="noopener"><b>'+liga+'</b></a>'+(p.publicado?'':' <small>(se publica 1 o 2 minutos después de guardar)</small>'):'Escoge tu apodo y guarda para crear tu página.';
+  $('avatar').innerHTML=p.foto_perfil?'<img class="avatar" src="'+p.foto_perfil+'" alt="">':(p.oficio_emoji||'🛠️');
+  if(!$('fPerfilDatos').dataset.lleno){
+    $('apodo').value=p.apodo||sugerir(p.nombre);$('titular').value=p.titular||'';$('zona').value=p.zona||'';
+    $('anios').value=p.anios_exp==null?'':p.anios_exp;$('habilidades').value=(p.habilidades||[]).join(', ');
+    $('horario').value=p.horario||'';$('bio').value=p.bio||'';$('fPerfilDatos').dataset.lleno=1;
+  }
+  $('lRef').hidden=Boolean(p.referido_por);
+  $('fotosInfo').textContent='Llevas '+p.fotos.length+' de '+p.max_fotos+' fotos.'+(p.premium?'':' Con Premium puedes subir hasta 12.');
+  $('galeria').innerHTML='';
+  p.fotos.forEach(function(f){
+    var fig=document.createElement('figure');
+    fig.innerHTML='<img alt=""><figcaption></figcaption><button type="button" aria-label="Borrar foto">×</button>';
+    fig.querySelector('img').src=f.url;fig.querySelector('figcaption').textContent=f.pie||'';
+    fig.querySelector('button').onclick=function(){if(confirm('¿Borrar esta foto?'))api('DELETE','/yo/foto/'+f.id).then(function(d){pintar(d.perfil)}).catch(function(e){alert(e.message)})};
+    $('galeria').appendChild(fig);
+  });
+  var ap=p.apodo||'';
+  var ligaRef='chambamax.com/?v='+ap;
+  $('recomienda').hidden=!ap;$('ligaRef').textContent=ligaRef;
+  $('waRef').href='https://wa.me/?text='+encodeURIComponent('¿Sabes hacer algo? Regístrate gratis en ChambaMax y que te encuentren tus vecinos: https://'+ligaRef+'#historia');
+  $('copiarRef').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText('https://'+ligaRef);this.textContent='¡Copiada!'};
+  $('nReg').textContent=p.referidos.registrados;$('nPre').textContent=p.referidos.premium;$('nLana').textContent='$'+(p.referidos.premium*50);
+  var ep=$('estadoPremium');
+  if(p.premium){ep.textContent='Activo hasta '+p.premium_hasta;ep.className='estado pre'}else{ep.textContent='No activo';ep.className='estado'}
+  document.querySelectorAll('a.stripe').forEach(function(a){a.href=a.dataset.base+'?client_reference_id=CMX-'+p.id+(ap?'-'+ap:'')});
+  $('ligaPost').textContent=p.url?'chambamax.com/'+ap:'(primero guarda tu apodo)';
+  $('fbPost').href=p.url?'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(p.url):'#';
+  $('waCaptura').href='https://wa.me/'+BOT+'?text='+encodeURIComponent('Hola, ya publiqué mi página '+(p.url||'')+' con #ChambaMax. Te mando la captura para mi mes Premium de regalo.');
+  var ev=$('estadoVerif');
+  if(p.verificado){ev.textContent='✅ Verificado';ev.className='estado ok';$('verifTxt').textContent='Tu identidad ya está verificada. En tu página aparece la insignia.'}else{ev.textContent='Pendiente';ev.className='estado'}
+}
+function sugerir(nombre){
+  return nombre.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().split(/\s+/).slice(0,2).join('-').replace(/[^a-z0-9-]/g,'').slice(0,30);
+}
+function cargar(){api('GET','/yo').then(function(d){pintar(d.perfil);gtag('event','perfil_entro')}).catch(function(e){if(token)alert(e.message)})}
+
+var tApodo=null;
+$('apodo').oninput=function(){
+  clearTimeout(tApodo);var v=this.value;
+  tApodo=setTimeout(function(){
+    if(v.length<3){msg($('mApodo'));return}
+    api('GET','/apodo/'+encodeURIComponent(v)).then(function(d){
+      if(d.libre)msg($('mApodo'),'✓ Disponible: chambamax.com/'+d.apodo,'ok');else msg($('mApodo'),d.error,'err');
+    }).catch(function(){});
+  },400);
+};
+
+$('fPerfilDatos').onsubmit=function(e){
+  e.preventDefault();$('bGuardar').disabled=true;msg($('mGuardar'),'Guardando…');
+  api('PUT','/yo',{apodo:$('apodo').value,titular:$('titular').value,zona:$('zona').value,anios_exp:$('anios').value,
+    habilidades:$('habilidades').value,horario:$('horario').value,bio:$('bio').value,referido_por:$('ref').value})
+  .then(function(d){$('apodo').value=d.perfil.apodo;pintar(d.perfil);msg($('mGuardar'),'¡Guardado! Tu página queda lista en chambamax.com/'+d.perfil.apodo+' en 1 o 2 minutos.','ok');gtag('event','perfil_guardado')})
+  .catch(function(err){msg($('mGuardar'),err.message,'err')})
+  .then(function(){$('bGuardar').disabled=false});
+};
+
+// Reduce la foto en el celular antes de subirla (las de cámara pesan 4–8 MB).
+function achicar(file,max){
+  return new Promise(function(ok,mal){
+    var img=new Image(),url=URL.createObjectURL(file);
+    img.onload=function(){
+      var s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
+      c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg',.85));
+    };
+    img.onerror=function(){mal(new Error('No pude leer esa foto.'))};img.src=url;
+  });
+}
+function subir(input,tipo,el){
+  var f=input.files[0];if(!f)return;msg(el,'Subiendo…');
+  achicar(f,tipo==='perfil'?900:1600).then(function(b64){return api('POST','/yo/foto',{tipo:tipo,foto:b64,pie:tipo==='trabajo'?$('pie').value:''})})
+  .then(function(d){pintar(d.perfil);msg(el,'¡Lista!','ok');if(tipo==='trabajo')$('pie').value=''})
+  .catch(function(err){msg(el,err.message,'err')}).then(function(){input.value=''});
+}
+$('fPerfil').onchange=function(){subir(this,'perfil',$('mFoto'))};
+$('fTrabajo').onchange=function(){subir(this,'trabajo',$('mTrabajo'))};
+
+if(token)cargar();
+})();
+</script>
+<script>window.CHATBOT_API_URL="https://64-177-86-97.sslip.io/api/chat";</script><script src="https://64-177-86-97.sslip.io/widget.js"></script>
+</body>
+</html>
