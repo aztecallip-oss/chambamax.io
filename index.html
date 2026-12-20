@@ -1,532 +1,541 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ChambaMax® | El Portal para conseguir Chamba Real</title>
-    <meta name="description" content="ChambaMax es el portal gratuito para encontrar trabajo formal e informal. Apoyamos a nacionales y extranjeros con trámites y conexión directa con contratistas.">
-    
-    <!-- Open Graph -->
-    <meta property="og:title" content="ChambaMax® | Consigue Chamba Hoy">
-    <meta property="og:description" content="Portal de empleo sin costo, sin burocracia. Trato directo con empresarios y apoyo migratorio.">
-    <meta property="og:image" content="https://lonso.net/chambamax/img/og-chambamax-nomada-digital.png">
-    
-    <!-- Favicon -->
-    <link rel="icon" href="https://lonso.net/chambamax/img/favicon.ico" type="image/x-icon">
-
-    <!-- Tailwind CSS para diseño moderno -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- Fuentes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
-
-    <style>
-        body { font-family: 'Outfit', sans-serif; }
-        .hero-bg {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://lonso.net/chambamax/img/chambamax%20portal%20del%20empleo%20en%20linea.jpg');
-            background-size: cover;
-            background-position: center;
-        }
-        .chamba-yellow { color: #FBBF24; }
-        .bg-chamba-yellow { background-color: #FBBF24; }
-        .border-chamba-yellow { border-color: #FBBF24; }
-        input:focus, textarea:focus, select:focus {
-            border-color: #FBBF24 !important;
-            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
-        }
-    </style>
-</head>
-    <!-- Google tag (gtag.js) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChambaMax® | Regístrate gratis y que te encuentren para chambear</title>
+<meta name="description" content="ChambaMax es el directorio gratuito de chambeadores y oficios: jardinería, plomería, choferes, instaladores y más. Regístrate en tres pasos y que tus vecinos te encuentren.">
+<link rel="canonical" href="https://chambamax.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chambamax.com/">
+<meta property="og:title" content="ChambaMax® | ¿Qué sabes hacer? Que te encuentren">
+<meta property="og:description" content="Directorio gratuito de chambeadores y oficios. Regístrate gratis y que te encuentren en tu zona.">
+<meta property="og:image" content="https://lonso.net/chambamax/img/og-chambamax-nomada-digital.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://lonso.net/chambamax/img/favicon.ico" type="image/x-icon">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EKZW6NRNXQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EKZW6NRNXQ');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1530);--ink:light-dark(#0f1b3d,#eef2ff);--soft:light-dark(#eef3fb,#13204a);--field:light-dark(#ffffff,#0f1a3d);--line:light-dark(#cfd9ee,#2a3a6a);
+--blue:#1747a6;--deep:#0c2a6b;--teal:#13a89e;--orange:#f07c14;--yellow:#fbbf24;--pink:#ef4f6b;--wa:#25d366}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 10px;font-weight:900}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.sec{padding:54px 0}
+.lead{font-size:18px;max-width:40em;margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--yellow);color:#1b1300;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btn.wa{background:var(--wa);color:#05290f;white-space:normal;text-align:center}
+.btn.dark{background:#0b1530;color:#fff}
+.btn:focus-visible,.arrow:focus-visible,.dot:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+header{position:sticky;top:10px;z-index:20;padding:0 max(16px,4vw)}
+nav{max-width:1180px;margin:10px auto 0;background:var(--blue);color:#fff;border-radius:999px;display:flex;align-items:center;gap:14px;padding:8px 10px 8px 14px;box-shadow:0 8px 24px #0c2a6b40}
+nav .logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;text-decoration:none;flex:none}
+nav .logo span{background:#fff;border-radius:50%;width:40px;height:40px;overflow:hidden;flex:none}
+nav .logo img{width:100%;height:100%;object-fit:cover;transform:scale(2.4);transform-origin:50% 38%;display:block}
+nav .links{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;opacity:.92}
+nav .links a:hover{opacity:1;text-decoration:underline}
+nav .btn{flex:none;min-height:44px}
+@media(max-width:860px){nav .links{display:none}nav .btn{margin-left:auto}}
+@media(max-width:520px){nav{gap:8px}nav .logo{font-size:18px}nav .btn{padding:0 14px;font-size:15px}}
+@media(max-width:400px){nav .logo b{display:none}}
+
+.hero{margin-top:-58px;position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;color:#fff;padding-top:58px}
+.slide .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;padding-top:50px;padding-bottom:70px;min-height:min(620px,86vh)}
+.slide .q{font-size:clamp(36px,5.4vw,62px);line-height:1.02;margin:0 0 16px;font-weight:900}
+.slide p{font-size:clamp(17px,1.8vw,21px);margin:0 0 22px;max-width:28em}
+.slide .cta{display:flex;flex-wrap:wrap;gap:10px}
+.slide svg{width:100%;height:auto;max-height:430px;display:block}
+.s1{background:linear-gradient(160deg,#13a89e,#0d8a82)}
+.s2{background:linear-gradient(160deg,#1747a6,#0c2a6b)}
+.s3{background:linear-gradient(160deg,#f07c14,#e0600a)}
+.s4{background:linear-gradient(160deg,#ef4f6b,#d63555)}
+.dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:2px}
+.dot{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.dot::after{content:"";width:12px;height:12px;border-radius:50%;background:#fff6;box-shadow:inset 0 0 0 2px #fff}
+.dot[aria-current=true]::after{background:#fff;width:28px;border-radius:8px}
+.arrow{position:absolute;top:55%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#fffe;color:var(--deep);font-size:24px;font-weight:900;cursor:pointer;z-index:2;display:grid;place-items:center;box-shadow:0 4px 14px #0003}
+.arrow.prev{left:10px}.arrow.next{right:10px}
+@media(max-width:760px){.slide .wrap{grid-template-columns:1fr;padding-top:30px;padding-bottom:76px;min-height:0;gap:4px}.slide svg{max-width:360px;margin:0 auto;order:-1}.arrow{display:none}}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:10px}
+.step{background:var(--soft);border-radius:24px;padding:22px}
+.step .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:26px;color:#fff;margin-bottom:10px}
+.step h3{margin:0 0 4px;font-size:21px}
+.step p{margin:0}
+
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;max-width:900px;margin:26px auto 0}
+.plan{border-radius:30px;padding:28px 24px 24px;position:relative;color:#10183a;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 12px 30px #0c2a6b24}
+.plan .badge{position:absolute;top:-14px;right:18px;background:var(--yellow);color:#1b1300;font-weight:900;font-size:14px;padding:6px 12px;border-radius:10px;box-shadow:0 3px 0 #0002}
+.plan .name{font-weight:800;font-size:22px;padding:4px 16px;border-radius:12px;color:#fff}
+.plan .big{font-weight:900;font-size:clamp(84px,11vw,120px);line-height:.95;letter-spacing:-2px;-webkit-text-stroke:3px #10183a;paint-order:stroke fill;margin:12px 0 0}
+.plan .big sup{font-size:.2em;letter-spacing:0;-webkit-text-stroke:0;vertical-align:top;position:relative;top:.7em;margin-left:4px}
+.plan .unit{font-weight:800;font-size:18px;margin:4px 0 12px}
+.plan ul{list-style:none;padding:0;margin:4px 0 20px;font-weight:600;text-align:left}
+.plan li{padding:5px 0 5px 30px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;background:#10183a}
+.plan li::after{content:"";position:absolute;left:6px;top:13px;width:8px;height:5px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.plan .btn{margin-top:auto;width:100%}
+.free{background:linear-gradient(#bfeee9,#8fdcd4)}.free .name{background:var(--teal)}.free .big{color:#5fd0c5}
+.prem{background:linear-gradient(#ffd9b8,#ffb877)}.prem .name{background:var(--orange)}.prem .big{color:#ff9a3d}
+.small{font-size:13px;opacity:.75;text-align:center;margin:14px auto 0;max-width:46em}
+
+.story{background:var(--blue);color:#fff}
+.story .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:start}
+.story h2{font-size:clamp(34px,5vw,56px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:#ffffff1f;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+form{background:var(--bg);color:var(--ink);border-radius:26px;padding:22px;display:grid;gap:14px;box-shadow:0 14px 34px #0005}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,textarea,select{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--field);color:var(--ink);width:100%}
+textarea{min-height:130px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form .small{margin:0}
+.check{display:flex;gap:10px;align-items:center;font-weight:600}.check input{width:22px;height:22px;flex:none}.check a{color:#1747c9;text-decoration:underline;font-weight:800}[hidden]{display:none!important}
+#msg.ok{opacity:1;background:#0f7a3a;padding:10px;border-radius:12px}#msg.err{opacity:1;background:#9b1c1c;padding:10px;border-radius:12px}
+@media(max-width:860px){.story .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+
+.extras h2{font-size:clamp(24px,3vw,32px)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:14px}
+.mini a{display:block;text-decoration:none;border-radius:20px;padding:18px 20px;background:var(--soft);border:2px solid transparent}
+.mini a:hover{border-color:var(--teal)}
+.mini b{display:block;font-size:19px}
+.mini span{display:block;font-weight:800;color:var(--teal);margin-top:4px}
+.mini a.posdest{grid-column:1/-1;background:var(--yellow);color:var(--deep)}
+.mini a.posdest em{display:block;font-style:normal;font-weight:700;margin-top:6px}
+.mini a.posdest span{color:var(--deep);font-size:20px}
+
+.migra{background:#0d7a72;color:#fff}
+.migra h2{font-size:clamp(28px,4vw,42px);margin:0}
+.migra h2 em{display:block;font-style:normal;color:var(--deep)}
+.migra .lead{max-width:680px;font-size:18px;margin:10px 0 20px}
+.pasos3{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;counter-reset:p}
+.pasos3 li{background:rgba(255,255,255,.14);border-radius:20px;padding:18px 20px;counter-increment:p}
+.pasos3 li::before{content:counter(p);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:#0d7a72;font-weight:900;margin-bottom:8px}
+.pasos3 b{display:block;font-size:19px;margin-bottom:4px}
+.pasos3 a{color:#fff;font-weight:800}
+.migra .aviso{background:var(--deep);border-radius:16px;padding:12px 16px;margin:18px 0;font-weight:700}
+.migra .btn{background:#fff;color:#0d7a72}
+.patro{background:var(--deep);color:#fff}
+.patro .wrap>p.lead{max-width:640px;margin:6px 0 22px;font-size:18px;opacity:.92}
+.patro h2{font-size:clamp(28px,4vw,42px);margin:0}
+.patro h2 em{font-style:normal;color:var(--yellow)}
+.pben{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.pben div{background:rgba(255,255,255,.08);border-radius:20px;padding:18px 20px}
+.pben b{display:block;font-size:19px;color:var(--yellow);margin-bottom:4px}
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:24px 0}
+.logos span{display:grid;place-items:center;min-height:84px;border:2px dashed rgba(255,255,255,.35);border-radius:18px;font-weight:700;opacity:.75;text-align:center;padding:8px}
+.patro .btn{background:var(--yellow);color:var(--deep)}
+.patro h3{font-size:clamp(22px,2.6vw,28px);margin:34px 0 12px}
+.oferta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:8px 0 4px}
+.oferta>div{background:#fff;color:var(--deep);border-radius:22px;padding:14px 22px;flex:1 1 220px}
+.oferta>div:last-child{background:var(--yellow)}
+.oferta small{display:block;font-weight:700;font-size:14px}
+.oferta strong{display:block;font-size:clamp(34px,5vw,48px);line-height:1.05;font-weight:900}
+.oferta i{font-style:normal;font-size:34px;color:var(--yellow);font-weight:900}
+.gratis{margin-top:22px;background:var(--teal);border-radius:20px;padding:16px 20px;font-size:17px}
+.gratis b{display:inline-block;background:#fff;color:var(--teal);border-radius:99px;padding:2px 12px;margin-right:6px}
+.cat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.cat>div{background:rgba(255,255,255,.08);border-radius:20px;padding:18px 20px}
+.cat h4{margin:0 0 8px;font-size:19px;color:var(--yellow)}
+.cat ul{list-style:none;margin:0;padding:0}
+.cat li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.14)}
+.cat li:first-child{border-top:0}
+.cat li span{flex:1 1 auto;min-width:0}
+.cat li b{flex:none;white-space:nowrap;color:var(--yellow);text-align:right}
+@media (max-width:520px){.cat>div{padding:16px 14px}.cat li{gap:8px;font-size:15px}}
+.stand{margin-top:16px;background:var(--orange);color:var(--deep);border-radius:20px;padding:16px 20px;font-size:17px}
+.stand b{display:block;font-size:20px;margin-bottom:4px}
+.patro .nota{font-size:14px;opacity:.8;margin:14px 0 0}
+.insignia{display:flex;gap:14px;align-items:center;margin-top:22px;border:2px solid var(--yellow);border-radius:20px;padding:14px 18px}
+.insignia>span{font-size:34px;color:var(--yellow)}
+.insignia b{display:block;color:var(--yellow)}
+.cta2{display:flex;flex-wrap:wrap;gap:12px}
+.patro .btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+
+.bot{background:var(--teal);color:#fff;border-radius:28px;padding:30px 22px;text-align:center;margin:40px 0 50px}
+.bot h2{font-size:clamp(28px,4vw,40px)}
+.bot p{margin:0 0 18px}
+.bot .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+footer{background:var(--deep);color:#fff;padding:36px 0 26px;border-top:8px solid var(--orange)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+footer a{display:block;opacity:.85;text-decoration:none;padding:3px 0;font-size:15px}
+footer a:hover{opacity:1;text-decoration:underline}
+footer .fine{grid-column:1/-1;text-align:center;font-size:13px;opacity:.8;margin-top:8px}
+.fab{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 20px #0005;z-index:30}
+.fab svg{width:32px;height:32px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+<nav aria-label="Principal">
+  <a class="logo" href="#inicio"><span><img src="https://lonso.net/chambamax/img/logo_chambamax.png" alt=""></span><b>ChambaMax</b></a>
+  <div class="links">
+    <a href="#como">Cómo funciona</a>
+    <a href="/buscar.html">Buscar chambeadores</a>
+    <a href="#historia">Regístrate</a>
+    <a href="#negocios">Para negocios</a>
+    <a href="#patrocinadores">Patrocinadores</a>
+  </div>
+  <a class="btn" href="#historia">Regístrate gratis</a>
+</nav>
+</header>
+
+<section class="hero" id="inicio" aria-roledescription="carrusel" aria-label="¿Qué sabes hacer?">
+  <div class="slides" id="slides">
+
+    <div class="slide s1" aria-label="1 de 4">
+      <div class="wrap">
+        <div>
+          <h1 class="q">¿Sabes cortar el pasto?</h1>
+          <p>Hay jardines en tu colonia esperando a alguien como tú. Regístrate y que te encuentren.</p>
+          <div class="cta"><a class="btn" href="#historia">Regístrate gratis</a><a class="btn ghost" href="#historia">Cuéntanos tu historia</a></div>
+        </div>
+        <svg viewBox="0 0 480 380" role="img" aria-label="Podadora sobre un jardín">
+          <circle cx="400" cy="70" r="40" fill="#ffe08a"/>
+          <path d="M0 250 Q120 220 240 240 T480 230 V380 H0Z" fill="#3fbf6f"/>
+          <path d="M0 290 Q140 270 260 285 T480 280 V380 H0Z" fill="#2ea65c"/>
+          <g fill="#1f8a49"><path d="M40 300 l6 -22 l6 22Z"/><path d="M70 310 l6 -26 l6 26Z"/><path d="M420 300 l6 -22 l6 22Z"/><path d="M380 320 l6 -24 l6 24Z"/></g>
+          <ellipse cx="250" cy="322" rx="130" ry="14" fill="#0003"/>
+          <path d="M120 150 L210 236" stroke="#10183a" stroke-width="12" stroke-linecap="round"/>
+          <rect x="100" y="138" width="46" height="16" rx="8" fill="#10183a"/>
+          <path d="M170 230 h170 a20 20 0 0 1 20 20 v40 h-210 v-40 a20 20 0 0 1 20 -20z" fill="#ef4f6b"/>
+          <rect x="150" y="270" width="210" height="16" rx="6" fill="#d63555"/>
+          <rect x="230" y="206" width="70" height="30" rx="8" fill="#10183a"/>
+          <circle cx="185" cy="300" r="22" fill="#10183a"/><circle cx="185" cy="300" r="9" fill="#cfd9ee"/>
+          <circle cx="330" cy="300" r="22" fill="#10183a"/><circle cx="330" cy="300" r="9" fill="#cfd9ee"/>
+          <g fill="#7be09f"><path d="M370 270 l20 -14 l-4 18Z"/><path d="M378 290 l24 -4 l-14 14Z"/></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="slide s2" aria-label="2 de 4">
+      <div class="wrap">
+        <div>
+          <h2 class="q">¿Sabes instalar Starlink?</h2>
+          <p>Antenas, cableado, Wi-Fi: si le sabes a la tecnología, hay casas y negocios que te necesitan.</p>
+          <div class="cta"><a class="btn" href="#historia">Regístrate gratis</a><a class="btn ghost" href="#historia">Cuéntanos tu historia</a></div>
+        </div>
+        <svg viewBox="0 0 480 380" role="img" aria-label="Técnico con casco junto a una antena en una azotea">
+          <g fill="#fff"><circle cx="80" cy="60" r="3"/><circle cx="200" cy="40" r="2"/><circle cx="420" cy="80" r="3"/><circle cx="330" cy="30" r="2"/></g>
+          <path d="M360 40 l40 -14 l10 26 l-40 14z" fill="#cfd9ee"/><rect x="330" y="46" width="30" height="8" fill="#9db8f3"/><rect x="410" y="34" width="30" height="8" fill="#9db8f3"/>
+          <rect x="40" y="250" width="400" height="130" fill="#0a2258"/>
+          <rect x="40" y="240" width="400" height="16" rx="4" fill="#2a4f9e"/>
+          <g fill="#ffd27a"><rect x="80" y="280" width="40" height="34" rx="4"/><rect x="150" y="280" width="40" height="34" rx="4"/><rect x="360" y="280" width="40" height="34" rx="4"/></g>
+          <path d="M300 240 v-60" stroke="#cfd9ee" stroke-width="8"/>
+          <g transform="rotate(-25 300 160)"><rect x="240" y="140" width="120" height="74" rx="10" fill="#fff"/><rect x="248" y="148" width="104" height="58" rx="6" fill="#e6ecf8"/><path d="M248 148 h40 l-40 40z" fill="#fff"/></g>
+          <path d="M300 200 Q200 190 160 120" stroke="#fbbf24" stroke-width="4" fill="none" stroke-dasharray="8 8"/>
+          <g transform="translate(130 104)">
+            <rect x="0" y="40" width="44" height="60" rx="14" fill="#f07c14"/>
+            <circle cx="22" cy="26" r="18" fill="#f5c9a0"/>
+            <path d="M2 22 a20 18 0 0 1 40 0z" fill="#fbbf24"/><rect x="-2" y="18" width="48" height="7" rx="3" fill="#e0a800"/>
+            <rect x="4" y="96" width="12" height="40" rx="5" fill="#10183a"/><rect x="28" y="96" width="12" height="40" rx="5" fill="#10183a"/>
+            <path d="M40 54 l34 -14" stroke="#f07c14" stroke-width="12" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="slide s3" aria-label="3 de 4">
+      <div class="wrap">
+        <div>
+          <h2 class="q">¿Tienes auto y puedes llevar a alguien al aeropuerto?</h2>
+          <p>Vecinos que viajan, abuelitos que van al doctor, mandados de última hora. Tu auto también chambea.</p>
+          <div class="cta"><a class="btn" href="#historia">Regístrate gratis</a><a class="btn ghost" href="#historia">Cuéntanos tu historia</a></div>
+        </div>
+        <svg viewBox="0 0 480 380" role="img" aria-label="Auto en camino con un avión despegando">
+          <circle cx="90" cy="80" r="44" fill="#ffd27a"/>
+          <g transform="rotate(-14 350 90)"><path d="M260 90 h170 a18 18 0 0 1 0 22 h-170z" fill="#fff"/><path d="M330 92 l-30 -46 h20 l44 46z M330 110 l-30 40 h20 l44 -40z" fill="#fff"/><path d="M262 92 l-16 -26 h14 l20 26z" fill="#fff"/><g fill="#9db8f3"><circle cx="300" cy="100" r="4"/><circle cx="320" cy="100" r="4"/><circle cx="340" cy="100" r="4"/><circle cx="360" cy="100" r="4"/></g></g>
+          <path d="M0 300 H480 V380 H0Z" fill="#3a3f55"/>
+          <g fill="#fbbf24"><rect x="30" y="336" width="50" height="8" rx="4"/><rect x="140" y="336" width="50" height="8" rx="4"/><rect x="250" y="336" width="50" height="8" rx="4"/><rect x="360" y="336" width="50" height="8" rx="4"/></g>
+          <ellipse cx="250" cy="312" rx="150" ry="10" fill="#0004"/>
+          <path d="M110 290 v-40 a14 14 0 0 1 14 -14 h40 l40 -40 h100 l50 40 h30 a16 16 0 0 1 16 16 v38z" fill="#13a89e"/>
+          <path d="M210 204 h46 v34 h-80z M266 204 h28 l40 34 h-68z" fill="#bfeee9"/>
+          <rect x="110" y="270" width="290" height="20" rx="6" fill="#0d8a82"/>
+          <circle cx="170" cy="294" r="26" fill="#10183a"/><circle cx="170" cy="294" r="10" fill="#cfd9ee"/>
+          <circle cx="340" cy="294" r="26" fill="#10183a"/><circle cx="340" cy="294" r="10" fill="#cfd9ee"/>
+          <rect x="392" y="250" width="14" height="10" rx="3" fill="#fff3b0"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="slide s4" aria-label="4 de 4">
+      <div class="wrap">
+        <div>
+          <h2 class="q">¿Andas sin chamba y le puedes lavar el auto al vecino?</h2>
+          <p>Pero el vecino no lo sabe. En ChambaMax sí se entera.</p>
+          <div class="cta"><a class="btn" href="#historia">Regístrate gratis</a><a class="btn ghost" href="#historia">Cuéntanos tu historia</a></div>
+        </div>
+        <svg viewBox="0 0 480 380" role="img" aria-label="Cubeta con espuma junto a un auto brillante">
+          <g fill="#fff" opacity=".85"><circle cx="90" cy="90" r="16"/><circle cx="120" cy="70" r="10"/><circle cx="400" cy="60" r="14"/><circle cx="430" cy="100" r="8"/><circle cx="360" cy="110" r="6"/></g>
+          <path d="M0 300 H480 V380 H0Z" fill="#b8243f"/>
+          <ellipse cx="290" cy="310" rx="170" ry="10" fill="#0003"/>
+          <path d="M150 290 v-36 a14 14 0 0 1 14 -14 h30 l44 -44 h110 l46 44 h28 a16 16 0 0 1 16 16 v34z" fill="#1747a6"/>
+          <path d="M250 202 h44 v34 h-78z M302 202 h30 l36 34 h-66z" fill="#c9d8fb"/>
+          <path d="M260 210 l20 0 l-26 24 h-14z" fill="#fff" opacity=".7"/>
+          <rect x="150" y="270" width="290" height="20" rx="6" fill="#0c2a6b"/>
+          <circle cx="210" cy="294" r="24" fill="#10183a"/><circle cx="210" cy="294" r="9" fill="#cfd9ee"/>
+          <circle cx="380" cy="294" r="24" fill="#10183a"/><circle cx="380" cy="294" r="9" fill="#cfd9ee"/>
+          <g fill="#fff"><path d="M330 190 l4 -12 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4z"/><path d="M420 230 l3 -8 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3z"/></g>
+          <path d="M40 230 h90 l-10 80 h-70z" fill="#fbbf24"/>
+          <path d="M40 230 h90 v12 h-90z" fill="#e0a800"/>
+          <path d="M50 230 a34 22 0 0 1 70 0" stroke="#10183a" stroke-width="5" fill="none"/>
+          <g fill="#fff"><circle cx="60" cy="226" r="14"/><circle cx="84" cy="218" r="17"/><circle cx="108" cy="226" r="13"/><circle cx="96" cy="206" r="9"/></g>
+          <rect x="120" y="250" width="44" height="26" rx="10" fill="#13a89e"/>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+  <button class="arrow prev" id="prev" aria-label="Pregunta anterior">‹</button>
+  <button class="arrow next" id="next" aria-label="Siguiente pregunta">›</button>
+  <div class="dots" id="dots"></div>
+</section>
+
+<main>
+<section class="sec" id="como">
+  <div class="wrap">
+    <h2>Regístrate en tres pasos</h2>
+    <p class="lead">No necesitas currículum. Nada más cuéntanos qué sabes hacer y dónde andas.</p>
+    <div class="steps">
+      <div class="step"><span class="n" style="background:var(--teal)">1</span><h3>Escríbenos</h3><p>Por WhatsApp o Telegram, o llena el formulario de abajo.</p></div>
+      <div class="step"><span class="n" style="background:var(--blue)">2</span><h3>Cuéntanos tu historia</h3><p>Qué sabes hacer, en qué zona y cuándo puedes.</p></div>
+      <div class="step"><span class="n" style="background:var(--orange)">3</span><h3>Que te encuentren</h3><p>Tus vecinos te buscan en ChambaMax y te escriben directo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="planes" style="background:var(--soft)">
+  <div class="wrap">
+    <h2 style="text-align:center">Tu perfil en ChambaMax</h2>
+    <div class="plans">
+      <article class="plan free">
+        <span class="name">Estándar</span>
+        <p class="big">$0</p>
+        <span class="unit">Sin costo</span>
+        <ul><li>Tu perfil con lo que sabes hacer</li><li>Apareces en las búsquedas de tu zona</li><li>Te contactan por WhatsApp</li></ul>
+        <a class="btn" href="#historia">Regístrate gratis</a>
+      </article>
+      <article class="plan prem">
+        <span class="badge">Próximamente</span>
+        <span class="name">Premium</span>
+        <p class="big" style="font-size:clamp(44px,6vw,64px);letter-spacing:-1px">Muy pronto</p>
+        <span class="unit">Perfil premium verificado</span>
+        <ul><li>Todo lo del Estándar</li><li>Insignia de perfil verificado</li><li>Sales primero en las búsquedas</li><li>Fotos de tus trabajos y reseñas</li></ul>
+        <a class="btn" href="https://wa.me/525642472573?text=Hola%2C%20av%C3%ADsenme%20cuando%20salga%20el%20perfil%20Premium%20de%20ChambaMax">Avísame cuando salga</a>
+      </article>
+    </div>
+    <p class="small">El perfil Premium viene pronto. Mientras, regístrate gratis y ya apareces en las búsquedas de tu zona.</p>
+  </div>
+</section>
+
+<section class="sec story" id="historia">
+  <div class="wrap">
+    <div>
+      <h2>Cuéntanos tu historia</h2>
+      <p class="lead">Todos sabemos hacer algo. Dinos qué es lo tuyo y te ayudamos a que te encuentren.</p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <form id="f" novalidate>
+      <div class="row">
+        <label>Tu nombre<input id="nombre" autocomplete="name" required></label>
+        <label>Tu WhatsApp (10 dígitos)<input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="Ej. 5512345678" required></label>
+      </div>
+      <div class="row">
+        <label>¿Qué sabes hacer?<select id="oficio" required>
+          <option value="" disabled selected>Elige tu oficio…</option>
+          <option value="jardinero">🌳 Jardinería</option>
+          <option value="plomero">🔧 Plomería</option>
+          <option value="electricista">💡 Electricista</option>
+          <option value="limpieza">🧹 Limpieza</option>
+          <option value="albanil">🧱 Albañilería</option>
+          <option value="pintor">🎨 Pintura</option>
+          <option value="cerrajero">🔑 Cerrajería</option>
+          <option value="mudanzas">📦 Mudanzas</option>
+          <option value="ninera">🧸 Cuidado de niños</option>
+          <option value="cuidador_mascotas">🐕 Cuidado de mascotas</option>
+          <option value="transportador">🚗 Chofer y transporte</option>
+          <option value="instalador">🛠️ Instalación de antenas e internet</option>
+          <option value="otro">✨ Otro</option>
+        </select></label>
+        <label>Colonia o municipio<input id="zona" autocomplete="address-level2" placeholder="Ej. Texcoco, CDMX"></label>
+      </div>
+      <label id="otroBox" hidden>¿Cuál es tu oficio?<input id="otro" placeholder="Ej. lavado de autos, cocina, clases"></label>
+      <label>Tu historia<textarea id="historiaTxt" placeholder="A qué te dedicas, desde cuándo y qué días puedes chambear."></textarea></label>
+      <label class="check"><input id="priv" type="checkbox" required> <span>Acepto el <a href="/anuncio-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a></span></label>
+      <button class="btn" id="enviar" type="submit">Registrarme gratis</button>
+      <p class="small" id="msg" role="status" aria-live="polite">Registro estándar sin costo. Al enviar te pediremos tu ubicación para que te encuentren cerca (es opcional).</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec migra" id="otro-pais">
+  <div class="wrap">
+    <h2>¿Llegaste de otro país? <em>Aquí también hay chamba para ti</em></h2>
+    <p class="lead">Si eres trabajador y estás en México sin papeles, te ayudamos a conseguir tu permiso para trabajar de forma legal. La asesoría es gratis.</p>
+    <ol class="pasos3">
+      <li><b>Asesórate gratis</b>Platica con nuestro equipo, que tiene experiencia en refugio y migración. Te decimos qué camino te conviene.</li>
+      <li><b>Tramita tu permiso</b>Si pides refugio, la <a href="https://www.gob.mx/comar" target="_blank" rel="noopener">COMAR</a> te da una tarjeta de visitante por razones humanitarias con permiso de trabajo y CURP. Si no, revisamos contigo los trámites de regularización del <a href="https://www.gob.mx/inm" target="_blank" rel="noopener">INM</a>.</li>
+      <li><b>Regístrate y chambea</b>Con tu permiso vigente te registras en ChambaMax y tu perfil lleva la insignia «Permiso de trabajo verificado».</li>
+    </ol>
+    <p class="aviso">Los trámites ante la COMAR y el INM son gratuitos. Nadie de ChambaMax te va a cobrar por un trámite ni a pedirte dinero para conseguir papeles.</p>
+    <a class="btn" href="https://wa.me/525642472573?text=Hola%2C%20quiero%20asesor%C3%ADa%20para%20conseguir%20mi%20permiso%20de%20trabajo">Quiero mi asesoría gratis</a>
+  </div>
+</section>
+
+<section class="sec extras" id="negocios">
+  <div class="wrap">
+    <h2>¿Tienes negocio? También te echamos la mano</h2>
+    <div class="mini">
+      <a href="https://chambamax.com/pos.html" class="posdest"><b>Punto de venta que da chamba</b>Cobra, controla inventario y ve tus ventas. <em>La mitad de tu mensualidad se invierte en ChambaMax para que más gente tenga trabajo.</em><span>Desde $500 al mes</span></a>
+      <a href="https://chambamax.com/emprendedor-wifi.html"><b>Fichas Wi-Fi</b>Vende internet en tu local con fichas de tu marca.<span>Desde $1,199 + IVA al mes</span></a>
+      <a href="https://chambamax.com/vendedores.html"><b>Vende y gana</b>Recomienda nuestros servicios y gana comisión.<span>10 % de cada venta</span></a>
+      <a href="https://chambamax.com/aliados-wisp.html"><b>Aliados WISP</b>Si ya das internet en tu zona, súmate.<span>60 % de la mensualidad</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec patro" id="patrocinadores">
+  <div class="wrap">
+    <h2>Patrocina a la <em>chamba</em> de tu colonia</h2>
+    <p class="lead">Tu patrocinio te sale gratis: lo que aportas te lo regresamos completo en marketing digital para tu negocio.</p>
+    <div class="oferta">
+      <div><small>Tú aportas</small><strong>$10,000</strong><small>+ IVA</small></div>
+      <i aria-hidden="true">→</i>
+      <div><small>Te regresamos</small><strong>$10,000</strong><small>en servicios digitales de Studio Lonso</small></div>
+    </div>
+    <h3>Ganas por tres lados</h3>
+    <div class="pben">
+      <div><b>Apoyas un proyecto</b>Ayudas a que la gente de tu zona encuentre chamba, y todos lo ven.</div>
+      <div><b>Encuentras a tu gente</b>Conoces antes que nadie a los chambeadores que pueden trabajar contigo.</div>
+      <div><b>Marketing digital</b>Publicaciones, videos y redes que mueven a tu negocio, pagados con tus créditos.</div>
+    </div>
+    <div class="gratis"><b>Asesoría gratis</b> Antes de patrocinar, revisamos sin costo cómo está tu negocio en Google y en redes sociales, y te decimos qué te conviene.</div>
+    <h3>Usa tus créditos en lo que quieras</h3>
+    <div class="cat">
+      <div>
+        <h4>En ChambaMax</h4>
+        <ul>
+          <li><span>Publicación en nuestras redes etiquetándote</span><b>$500</b></li>
+          <li><span>Mención en búsqueda por oficio («buscamos carpinteros», patrocina tu negocio)</span><b>$800</b></li>
+          <li><span>Video corto de técnica del oficio en TikTok o Reels, «aquí compras el material»</span><b>$2,000</b></li>
+          <li><span>Tu logo en esta sección, 12 meses</span><b>Incluido</b></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Para tu negocio</h4>
+        <ul>
+          <li><span>Community manager, 12 publicaciones</span><b>$3,500/mes</b></li>
+          <li><span>Ficha de Google optimizada</span><b>$1,500</b></li>
+          <li><span>Bot de WhatsApp (instalación + 3 meses)</span><b>$5,000</b></li>
+          <li><span>Página web sencilla o catálogo en línea</span><b>$5,000</b></li>
+          <li><span>Logo e identidad básica</span><b>$3,000</b></li>
+          <li><span>Gestión de anuncios en Meta o Google (el saldo de anuncios va aparte)</span><b>$2,000/mes</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="stand"><b>Patrocina un día de stand</b>Ponemos un stand de registro en plazas de la zona, con edecán, tableta y conexión de CiberALL. Tú pones los honorarios de la edecán o los regalos con tu logo, y tu lona queda frente a cientos de vecinos. Este patrocinio va aparte de los créditos digitales.</div>
+    <p class="nota">Precios + IVA. Solo servicios digitales, sin productos físicos. Créditos válidos 12 meses, no se cambian por efectivo. Te recomendamos con quien busca lo que vendes; no garantizamos un número de clientes.</p>
+    <div class="insignia"><span aria-hidden="true">★</span><div><b>Insignia «Patrocinador Fundador»</b>Los primeros patrocinadores reciben una insignia digital numerada y verificable que lo comprueba.</div></div>
+    <div class="logos" aria-label="Espacios para patrocinadores">
+      <span>Tu logo aquí</span><span>Tu logo aquí</span><span>Tu logo aquí</span><span>Tu logo aquí</span>
+    </div>
+    <div class="cta2">
+      <a class="btn" href="https://wa.me/525642472573?text=Hola%2C%20quiero%20mi%20asesor%C3%ADa%20gratis%20para%20patrocinar%20ChambaMax">Quiero mi asesoría gratis</a>
+      <a class="btn ghost" href="https://wa.me/525642472573?text=Hola%2C%20quiero%20ser%20patrocinador%20de%20ChambaMax">Quiero ser patrocinador</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="bot">
+  <h2>¿Prefieres platicar?</h2>
+  <p>Nuestro bot te registra a cualquier hora.</p>
+  <div class="cta">
+    <a class="btn" href="https://wa.me/525642472573?text=Hola%2C%20quiero%20registrarme%20en%20ChambaMax">WhatsApp 56 4247 2573</a>
+    <a class="btn dark" href="https://t.me/chambamax_bot">Telegram @chambamax_bot</a>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Contáctanos</b><a href="https://wa.me/525642472573">WhatsApp 56 4247 2573</a><a href="https://t.me/chambamax_bot">Telegram</a></div>
+    <div><b>ChambaMax</b><a href="https://chambamax.com/buscar.html">Buscar chambeadores</a><a href="#historia">Registrarme</a><a href="https://chambamax.com/dias-vividos.html">¿Cuántos días llevas vivo?</a></div>
+    <div><b>Más de ChambaMax</b><a href="/transportadores.html">Transportadores</a><a href="/instaladores.html">Instaladores</a><a href="/vendedores.html">Vendedores</a><a href="/pos.html">Punto de venta</a><a href="/emprendedor-wifi.html">Emprende con Wi-Fi</a><a href="/aliados-wisp.html">Aliados WISP</a></div>
+    <div><b>Legal</b><a href="https://chambamax.com/anuncio-privacidad.html">Aviso de privacidad</a><a href="https://chambamax.com/contrato.html">Contrato</a></div>
+    <div><b>Síguenos</b><a href="https://www.facebook.com/portal.chambamax/">Facebook</a><a href="https://www.instagram.com/chambamax/">Instagram</a><a href="https://www.tiktok.com/@chambamax">TikTok</a></div>
+    <p class="fine">ChambaMax® · Desarrollo y edición Studio Lonso · Potenciado por CiberALL</p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/525642472573?text=Hola%2C%20quiero%20registrarme%20en%20ChambaMax" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
+
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+{
+const $=i=>document.getElementById(i);
+const S=$('slides'),slides=[...S.children],D=$('dots');
+D.innerHTML=slides.map((_,i)=>`<button class="dot" aria-label="Pregunta ${i+1}"></button>`).join('');
+const dots=[...D.children];
+let cur=0,timer=null;
+const go=i=>{cur=(i+slides.length)%slides.length;S.scrollTo({left:cur*S.clientWidth,behavior:'smooth'})};
+const mark=()=>{cur=Math.round(S.scrollLeft/(S.clientWidth||1));dots.forEach((d,i)=>d.setAttribute('aria-current',i===cur))};
+S.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
+const stop=()=>{clearInterval(timer);timer=null};
+dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);stop()}));
+$('prev').addEventListener('click',()=>{go(cur-1);stop()});
+$('next').addEventListener('click',()=>{go(cur+1);stop()});
+document.addEventListener('keydown',e=>{if(!S.matches(':hover,:focus-within'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(cur+1),5000);
+S.addEventListener('pointerdown',stop,{passive:true});
+mark();
 
-  gtag('config', 'G-EKZW6NRNXQ');
+const oficios=['Jardinería','Instalación de antenas','Chofer y mandados','Lavado de autos','Plomería','Electricista','Limpieza de casas','Cuidado de mascotas','Albañilería','Pintura','Cocina y banquetes','Clases y tareas','Reparación de celulares','Carpintería','Cuidado de adultos mayores','Mudanzas'];
+$('chips').innerHTML=oficios.map(o=>`<span class="chip">${o}</span>`).join('');
+
+$('oficio').addEventListener('change',()=>{$('otroBox').hidden=$('oficio').value!=='otro'});
+const say=(m,c)=>{const e=$('msg');e.textContent=m;e.className='small '+(c||'')};
+const ubic=ms=>new Promise(r=>{if(!navigator.geolocation)return r(null);const k=setTimeout(()=>r(null),ms);navigator.geolocation.getCurrentPosition(p=>{clearTimeout(k);r({lat:p.coords.latitude,lon:p.coords.longitude})},()=>{clearTimeout(k);r(null)},{timeout:ms,maximumAge:300000})});
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim();
+  const tel=v('tel').replace(/\D/g,'').replace(/^(52)?1?(\d{10})$/,'$2');
+  if(!v('nombre')){say('Escribe tu nombre.','err');$('nombre').focus();return}
+  if(!/^\d{10}$/.test(tel)){say('Escribe tu WhatsApp a 10 dígitos.','err');$('tel').focus();return}
+  if(!v('oficio')){say('Elige qué sabes hacer.','err');$('oficio').focus();return}
+  if(v('oficio')==='otro'&&!v('otro')){say('Cuéntanos cuál es tu oficio.','err');$('otro').focus();return}
+  if(!$('priv').checked){say('Acepta el aviso de privacidad para registrarte.','err');$('priv').focus();return}
+  const b=$('enviar');b.disabled=true;b.textContent='Enviando…';
+  const d={full_name:v('nombre'),phone:tel,city:v('zona'),oficio:v('oficio'),oficio_other_text:v('oficio')==='otro'?v('otro'):'',bio:v('historiaTxt')};
+  const loc=await ubic(8000);if(loc){d.lat=loc.lat;d.lon=loc.lon}
+  let ok=false,err='';
+  try{const r=await fetch('https://api.chambamax.com/api/workers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});ok=r.ok;if(!ok){try{err=(await r.json()).error||''}catch(_){}}}catch(_){}
+  try{const fd=new FormData();fd.append('Nombre',d.full_name);fd.append('WhatsApp',tel);fd.append('Oficio',d.oficio+(d.oficio_other_text?' ('+d.oficio_other_text+')':''));fd.append('Zona',d.city);fd.append('Historia',d.bio);fd.append('Origen','portada nueva');fetch('https://formspree.io/f/mlgwgywa',{method:'POST',headers:{Accept:'application/json'},body:fd}).catch(()=>{})}catch(_){}
+  b.disabled=false;b.textContent='Registrarme gratis';
+  if(ok){say('¡Listo! Ya estás en ChambaMax. Desde hoy apareces cuando alguien de tu zona busca tu oficio.','ok');$('f').reset();$('otroBox').hidden=true;if(window.gtag)gtag('event','registro_chambeador',{oficio:d.oficio})}
+  else say((err||'No pudimos guardar tu registro.')+' Intenta de nuevo o regístrate por WhatsApp al 56 4247 2573.','err');
+});
+}
 </script>
-<body class="bg-white text-slate-900">
-
-    <!-- Navegación -->
-    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-20 items-center">
-                <div class="flex items-center gap-2">
-                    <img src="https://lonso.net/chambamax/img/logo_chambamax.png" alt="ChambaMax Logo" class="h-10 w-auto">
-                </div>
-                
-                <div class="hidden md:flex items-center gap-8">
-                    <a href="#inicio" class="text-sm font-bold uppercase tracking-wider hover:text-amber-500 transition-colors">Inicio</a>
-                    <a href="#mision" class="text-sm font-bold uppercase tracking-wider hover:text-amber-500 transition-colors">Misión</a>
-                    <a href="#formulario" class="text-sm font-bold uppercase tracking-wider hover:text-amber-500 transition-colors">Buscar Chamba</a>
-                    <a href="/buscar.html" class="text-sm font-bold uppercase tracking-wider hover:text-amber-500 transition-colors">Buscar Trabajador</a>
-                    <a href="/transportadores.html" class="text-sm font-bold uppercase tracking-wider hover:text-amber-500 transition-colors">🚗 Transportadores</a>
-                    <a href="/instaladores.html" class="text-sm font-bold uppercase tracking-wider hover:text-amber-500 transition-colors">🛠️ Instaladores</a>
-                    <a href="/vendedores.html" class="text-sm font-bold uppercase tracking-wider hover:text-amber-500 transition-colors">💼 Vendedores</a>
-                    <a href="/pos.html" class="text-sm font-bold uppercase tracking-wider hover:text-amber-500 transition-colors">🧾 POS</a>
-                    <a href="/emprendedor-wifi.html" class="text-sm font-bold uppercase tracking-wider hover:text-amber-500 transition-colors">📶 Emprende WiFi</a>
-                    <a href="/aliados-wisp.html" class="text-sm font-bold uppercase tracking-wider hover:text-amber-500 transition-colors">🗼 Aliados WISP</a>
-                    <a href="/contrato.html" class="text-sm font-bold uppercase tracking-wider hover:text-amber-500 transition-colors">📄 Contrato</a>
-                    <a href="/dias-vividos.html" class="text-sm font-bold uppercase tracking-wider hover:text-amber-500 transition-colors">🎂 Días vividos</a>
-                    <a href="https://wa.me/525642472573" target="_blank" class="bg-amber-500 text-black px-6 py-2 rounded-full text-sm font-black hover:bg-black hover:text-white transition-all shadow-lg flex items-center gap-2">
-                        <i data-lucide="phone" class="w-4 h-4"></i> CONTRATAR TALENTO
-                    </a>
-                </div>
-
-                <div class="md:hidden">
-                    <button id="menu-btn" class="p-2"><i data-lucide="menu"></i></button>
-                </div>
-            </div>
-        </div>
-        <!-- Menú Móvil -->
-        <div id="mobile-menu" class="hidden bg-white border-t border-slate-100 p-6 flex flex-col gap-4 text-center font-bold uppercase">
-            <a href="#inicio" class="py-2">Inicio</a>
-            <a href="#mision" class="py-2">Misión</a>
-            <a href="#formulario" class="py-2">Registrarme</a>
-            <a href="/buscar.html" class="py-2">Buscar Trabajador</a>
-            <a href="/transportadores.html" class="py-2">🚗 Transportadores</a>
-            <a href="/instaladores.html" class="py-2">🛠️ Instaladores</a>
-            <a href="/vendedores.html" class="py-2">💼 Vendedores</a>
-            <a href="/pos.html" class="py-2">🧾 POS</a>
-            <a href="/emprendedor-wifi.html" class="py-2">📶 Emprende WiFi</a>
-            <a href="/aliados-wisp.html" class="py-2">🗼 Aliados WISP</a>
-            <a href="/contrato.html" class="py-2">📄 Contrato</a>
-            <a href="/dias-vividos.html" class="py-2">🎂 Días vividos</a>
-            <a href="https://wa.me/525642472573" class="bg-amber-500 text-white p-4 rounded-xl">Contratar</a>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <header id="inicio" class="hero-bg min-h-screen flex items-center justify-center pt-20">
-        <div class="max-w-4xl mx-auto px-6 text-center text-white">
-            <h1 class="text-5xl md:text-8xl font-black italic uppercase leading-none mb-6">
-                TU PRÓXIMA <br> <span class="chamba-yellow italic underline decoration-white">CHAMBA</span> ESTÁ AQUÍ
-            </h1>
-            <p class="text-xl md:text-2xl text-slate-300 font-medium mb-12 leading-relaxed">
-                Sin protocolos, sin burocracia, sin costo. <br>
-                Conectamos gente con ganas de trabajar con empresarios reales.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#formulario" class="bg-amber-500 text-black px-12 py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-white transition-all transform hover:scale-105 shadow-2xl">
-                    ¡Quiero Trabajar!
-                </a>
-                <a href="https://wa.me/525642472573" target="_blank" class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-12 py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-white/20 transition-all">
-                    Contratar Personal
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <!-- Marquesina de registros recientes -->
-    <section id="recent-ticker" class="hidden bg-slate-900 py-4 overflow-hidden border-b border-slate-800" aria-label="Registros recientes">
-        <div id="recent-ticker-track" class="flex items-center gap-4 whitespace-nowrap"></div>
-    </section>
-    <style>
-        @keyframes chambamax-ticker-scroll {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
-        #recent-ticker-track {
-            animation: chambamax-ticker-scroll 30s linear infinite;
-        }
-        #recent-ticker-track:hover {
-            animation-play-state: paused;
-        }
-    </style>
-
-    <!-- Misión / Propuesta de Valor -->
-    <section id="mision" class="py-24 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <div class="space-y-8">
-                    <h2 class="text-4xl md:text-5xl font-black uppercase italic leading-tight">
-                        PROTEGEMOS TUS <br> <span class="text-amber-500">GANAS DE TRABAJAR</span>
-                    </h2>
-                    <p class="text-slate-600 text-lg leading-relaxed">
-                        ChambaMax® nace para eliminar a los "coyotes" y la explotación laboral. Si vienes a México con la intención de trabajar honestamente, te asesoramos en trámites migratorios, refugio y permisos laborales. 
-                    </p>
-                    <div class="grid sm:grid-cols-2 gap-6">
-                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                            <i data-lucide="heart" class="text-red-500 mb-4"></i>
-                            <h4 class="font-black uppercase text-sm mb-2">100% Sin Costo</h4>
-                            <p class="text-xs text-slate-500">Sabemos por qué buscas chamba, por eso nuestro servicio no tiene precio para ti.</p>
-                        </div>
-                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                            <i data-lucide="shield-check" class="text-amber-500 mb-4"></i>
-                            <h4 class="font-black uppercase text-sm mb-2">Trato Directo</h4>
-                            <p class="text-xs text-slate-500">Sin intermediarios burocráticos. Conexión directa con contratistas con actitud.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="relative">
-                    <img src="https://lonso.net/chambamax/img/og-chambamax-nomada-digital.png" alt="ChambaMax Trabajo" class="rounded-[2rem] shadow-2xl w-full h-auto object-cover">
-                    <div class="absolute -bottom-6 -right-6 bg-slate-900 text-white p-8 rounded-3xl hidden md:block border-4 border-white">
-                        <p class="font-black italic text-2xl mb-1 uppercase tracking-tighter">Marca Registrada®</p>
-                        <p class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Certidumbre Laboral</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Formulario Formspree -->
-    <!-- Directorio de oficios: registro por Telegram + búsqueda cercana -->
-    <section class="py-16 px-6 bg-amber-50">
-        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 bg-slate-900 rounded-[2rem] p-10 text-white">
-            <div>
-                <h2 class="text-2xl md:text-4xl font-black italic uppercase leading-none mb-2">
-                    ¿Eres <span class="chamba-yellow">plomero, jardinero</span> o cuidas mascotas?
-                </h2>
-                <p class="text-slate-300 font-bold">Regístrate en 2 minutos por Telegram y que te encuentren cerca de ti.</p>
-            </div>
-            <div class="flex flex-col gap-3 w-full md:w-auto">
-                <a href="https://t.me/chambamax_bot" target="_blank"
-                   class="bg-amber-500 text-black px-8 py-4 rounded-full text-sm font-black uppercase hover:bg-white transition-all shadow-lg flex items-center justify-center gap-2">
-                    <i data-lucide="send" class="w-4 h-4"></i> Registrarme en Telegram
-                </a>
-                <a href="https://wa.me/525642472573?text=Hola%2C%20quiero%20registrarme%20en%20ChambaMax" target="_blank" rel="noopener"
-                   class="bg-[#25D366] text-white px-8 py-4 rounded-full text-sm font-black uppercase hover:bg-[#1ebe57] transition-all shadow-lg flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.891-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332-11.891-11.891 11.891-2.011 0-3.986-.51-5.741-1.474l-6.143 1.692zm6.18-3.411c1.554.922 3.19 1.409 4.871 1.409 5.217 0 9.464-4.248 9.464-9.465 0-2.527-.985-4.903-2.775-6.693s-4.166-2.776-6.69-2.776c-5.217 0-9.464 4.248-9.464 9.465 0 1.761.488 3.483 1.413 5.013l-1.036 3.782 3.882-1.071zm11.45-6.075c-.301-.15-1.778-.877-2.053-.976-.275-.1-.475-.15-.675.15s-.776.976-.951 1.176-.35.225-.65.075-1.266-.467-2.411-1.487c-.892-.795-1.493-1.778-1.668-2.078s-.019-.462.13-.611c.134-.133.301-.351.451-.526.15-.175.2-.3.3-.5s.05-.375-.025-.525-.675-1.625-.925-2.225c-.244-.589-.491-.51-.675-.519-.174-.009-.374-.01-.574-.01s-.525.075-.8.375c-.275.3-1.05 1.026-1.05 2.5s1.075 2.901 1.225 3.101c.15.2 2.115 3.227 5.125 4.527.716.31 1.274.496 1.709.634.72.228 1.375.196 1.892.118.575-.087 1.778-.726 2.028-1.426.25-.7.25-1.301.175-1.426-.075-.125-.275-.201-.575-.351z"/></svg>
-                    Registrarme en WhatsApp
-                </a>
-                <a href="/buscar.html"
-                   class="border-2 border-amber-500 text-amber-500 px-8 py-4 rounded-full text-sm font-black uppercase hover:bg-amber-500 hover:text-black transition-all flex items-center justify-center gap-2">
-                    <i data-lucide="search" class="w-4 h-4"></i> Buscar un trabajador
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section id="formulario" class="py-24 px-6 bg-white">
-        <div class="max-w-4xl mx-auto bg-slate-900 text-white rounded-[3rem] p-8 md:p-16 shadow-2xl relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
-            
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-6xl font-black italic uppercase leading-none mb-4">¡SÚBETE A LA <br> CHAMBA!</h2>
-                <p class="text-amber-500 font-bold uppercase tracking-widest text-sm">Tu registro es el primer paso</p>
-            </div>
-
-            <form id="chambaForm" action="https://formspree.io/f/mlgwgywa" method="POST" class="space-y-8 relative z-10">
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="space-y-2">
-                        <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Nombre del Chambeador</label>
-                        <input name="Nombre del Chambeador" data-field="full_name" type="text" required placeholder="Tu nombre completo" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 focus:ring-2 ring-amber-500 outline-none font-bold transition-all">
-                    </div>
-                    <div class="space-y-2">
-                        <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Email</label>
-                        <input name="Email" data-field="email" type="email" required placeholder="correo@ejemplo.com" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 focus:ring-2 ring-amber-500 outline-none font-bold transition-all">
-                    </div>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="space-y-2">
-                        <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">WhatsApp</label>
-                        <input name="WhatsApp" data-field="phone" type="tel" required placeholder="Ej: 5511264765" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 focus:ring-2 ring-amber-500 outline-none font-bold transition-all">
-                    </div>
-                    <div class="space-y-2">
-                        <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Perfil de Facebook</label>
-                        <input name="Como te encontramos en Face" type="text" placeholder="Link o nombre de perfil" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 focus:ring-2 ring-amber-500 outline-none font-bold transition-all">
-                    </div>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="space-y-2">
-                        <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Zona de Chamba</label>
-                        <input name="Zona de Chamba" data-field="city" type="text" placeholder="Ej. Tapachula, CDMX..." class="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 focus:ring-2 ring-amber-500 outline-none font-bold transition-all">
-                        <p class="text-[10px] text-slate-500 font-bold ml-2">Te vamos a pedir tu ubicación al enviar para que te encuentren cerca; esto es un respaldo si no la compartes.</p>
-                    </div>
-                    <div class="space-y-2">
-                        <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">¿Cuál es tu Oficio?</label>
-                        <select name="Cual es tu Oficio" data-field="oficio" required class="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 focus:ring-2 ring-amber-500 outline-none font-bold transition-all appearance-none cursor-pointer">
-                            <option value="" disabled selected>Elige tu oficio...</option>
-                            <option value="plomero">🔧 Plomero</option>
-                            <option value="electricista">💡 Electricista</option>
-                            <option value="jardinero">🌳 Jardinero</option>
-                            <option value="cuidador_mascotas">🐕 Cuidador de mascotas</option>
-                            <option value="pintor">🎨 Pintor</option>
-                            <option value="albanil">🧱 Albañil</option>
-                            <option value="ninera">🧸 Niñera / Cuidado de niños</option>
-                            <option value="limpieza">🧹 Limpieza</option>
-                            <option value="cerrajero">🔑 Cerrajero</option>
-                            <option value="mudanzas">📦 Mudanzas</option>
-                            <option value="otro">🛠️ Otro</option>
-                        </select>
-                        <input name="Oficio (otro)" data-field="oficio_other_text" type="text" placeholder="¿Cuál es tu oficio?" class="hidden w-full bg-slate-800 border border-slate-700 rounded-xl p-4 focus:ring-2 ring-amber-500 outline-none font-bold transition-all mt-2">
-                    </div>
-                </div>
-
-                <div class="space-y-2">
-                    <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">En qué puedes Chambear</label>
-                    <textarea name="En que puedes Chambear" data-field="bio" rows="3" placeholder="Describe tus habilidades y experiencia..." class="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 focus:ring-2 ring-amber-500 outline-none font-bold transition-all"></textarea>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="space-y-2">
-                        <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Nacionalidad</label>
-                        <select name="Eres Nacional o Internacional" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 focus:ring-2 ring-amber-500 outline-none font-bold transition-all appearance-none cursor-pointer">
-                            <option>Nacional (México)</option>
-                            <option>Internacional / Extranjero</option>
-                        </select>
-                    </div>
-                    <div class="space-y-2">
-                        <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-2">Comentarios</label>
-                        <input name="Comentarios" type="text" placeholder="Notas adicionales" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 focus:ring-2 ring-amber-500 outline-none font-bold transition-all">
-                    </div>
-                </div>
-
-                <p id="formStatus" class="hidden text-center font-bold rounded-xl p-4"></p>
-
-                <button id="formSubmitBtn" type="submit" class="w-full bg-amber-500 text-black py-6 rounded-2xl font-black uppercase tracking-[0.3em] hover:bg-white transition-all shadow-xl shadow-amber-500/20 text-lg disabled:opacity-50">
-                    ENVIAR MI REGISTRO
-                </button>
-
-                <a href="https://wa.me/525642472573?text=Hola%2C%20quiero%20registrarme%20en%20ChambaMax" target="_blank" rel="noopener" class="w-full flex items-center justify-center gap-3 bg-[#25D366] text-white py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-[#1ebe57] transition-all shadow-xl">
-                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.891-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332-11.891-11.891 11.891-2.011 0-3.986-.51-5.741-1.474l-6.143 1.692zm6.18-3.411c1.554.922 3.19 1.409 4.871 1.409 5.217 0 9.464-4.248 9.464-9.465 0-2.527-.985-4.903-2.775-6.693s-4.166-2.776-6.69-2.776c-5.217 0-9.464 4.248-9.464 9.465 0 1.761.488 3.483 1.413 5.013l-1.036 3.782 3.882-1.071zm11.45-6.075c-.301-.15-1.778-.877-2.053-.976-.275-.1-.475-.15-.675.15s-.776.976-.951 1.176-.35.225-.65.075-1.266-.467-2.411-1.487c-.892-.795-1.493-1.778-1.668-2.078s-.019-.462.13-.611c.134-.133.301-.351.451-.526.15-.175.2-.3.3-.5s.05-.375-.025-.525-.675-1.625-.925-2.225c-.244-.589-.491-.51-.675-.519-.174-.009-.374-.01-.574-.01s-.525.075-.8.375c-.275.3-1.05 1.026-1.05 2.5s1.075 2.901 1.225 3.101c.15.2 2.115 3.227 5.125 4.527.716.31 1.274.496 1.709.634.72.228 1.375.196 1.892.118.575-.087 1.778-.726 2.028-1.426.25-.7.25-1.301.175-1.426-.075-.125-.275-.201-.575-.351z"/></svg>
-                    Registro vía WhatsApp
-                </a>
-
-                <p class="text-center text-[10px] text-slate-500 font-bold uppercase tracking-widest">
-                    <i data-lucide="shield" class="inline w-3 h-3 mb-1 mr-1"></i> Tus datos están protegidos. Consulta nuestro
-                    <a href="https://chambamax.com/anuncio-privacidad.html" class="text-amber-500 underline hover:text-white transition-colors">Aviso de Privacidad</a>.
-                </p>
-            </form>
-        </div>
-    </section>
-
-    <!-- Social & Token -->
-    <section class="py-12 bg-slate-50 px-6 border-y border-slate-100">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
-            <div class="flex gap-4">
-                <a href="https://www.facebook.com/portal.chambamax/" target="_blank" class="w-12 h-12 bg-white flex items-center justify-center rounded-xl shadow-sm hover:text-amber-500 transition-colors border border-slate-100"><i data-lucide="facebook"></i></a>
-                <a href="https://www.instagram.com/chambamax/" target="_blank" class="w-12 h-12 bg-white flex items-center justify-center rounded-xl shadow-sm hover:text-amber-500 transition-colors border border-slate-100"><i data-lucide="instagram"></i></a>
-                <a href="https://x.com/chambacoin" target="_blank" class="w-12 h-12 bg-white flex items-center justify-center rounded-xl shadow-sm hover:text-amber-500 transition-colors border border-slate-100"><i data-lucide="twitter"></i></a>
-                <a href="https://www.tiktok.com/@chambamax" target="_blank" class="w-12 h-12 bg-white flex items-center justify-center rounded-xl shadow-sm hover:text-amber-500 transition-colors border border-slate-100"><i data-lucide="video"></i></a>
-            </div>
-            <div class="text-center md:text-right">
-                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">ChambaCoin Network Token</p>
-                <code class="bg-slate-200 text-slate-600 p-3 rounded-lg text-xs font-mono font-bold block">0x96958299e2E80a33e0eA3D0BaaF90c4995fA5D3b</code>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-20 px-6 bg-white">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-3 gap-16 items-start mb-16">
-                
-                <!-- Sponsor -->
-                <div class="space-y-4">
-                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 italic">Sitio Patrocinado por</p>
-                    <a href="https://ipviasatelite.com/planes/" target="_blank" class="block">
-                        <img src="https://ipviasatelite.com/planes/img/logo%20satelital%20ciberall.png" alt="Ciberall" class="h-12 w-auto grayscale hover:grayscale-0 transition-all opacity-60 hover:opacity-100">
-                    </a>
-                    <p class="text-[10px] text-slate-400 font-bold uppercase italic">Ciberall® Internet Satelital</p>
-                </div>
-
-                <!-- Logo Central -->
-                <div class="text-center">
-                    <img src="https://lonso.net/chambamax/img/logo_chambamax.png" alt="ChambaMax" class="h-16 w-auto mx-auto opacity-40 mb-4">
-                    <p class="text-[10px] font-bold text-slate-300 uppercase tracking-[0.5em]">Portal para conseguir Chamba</p>
-                </div>
-
-                <!-- Dev -->
-                <div class="md:text-right space-y-4">
-                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 italic">Desarrollo y Edición</p>
-                    <a href="http://www.lonso.net" target="_blank" class="inline-flex items-center gap-3 group">
-                        <span class="font-black text-slate-400 group-hover:text-black transition-colors uppercase italic text-xs">Studio Lonso</span>
-                        <img src="https://lonso.net/imagenes/new/logo-lonso-salamandra.png" alt="Studio Lonso" class="h-10 w-auto grayscale hover:grayscale-0 transition-all group-hover:opacity-100 opacity-60">
-                    </a>
-                    <p class="text-[10px] text-slate-300 font-medium tracking-tight">© 2026 Recruitment Network</p>
-                </div>
-            </div>
-
-            <!-- Disclaimer Final -->
-            <div class="pt-8 border-t border-slate-100 text-center">
-                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
-                    Los datos de los chambeadores están protegidos.
-                    <br class="md:hidden"> 
-                    <a href="https://chambamax.com/anuncio-privacidad.html" class="text-slate-900 underline hover:text-amber-500 transition-colors ml-1">Consulta el Aviso de Privacidad aquí</a>
-                </p>
-            </div>
-        </div>
-    </footer>
-
-
-    <script>
-        // Inicializar Iconos
-        lucide.createIcons();
-
-        // Menú Móvil
-        const btn = document.getElementById('menu-btn');
-        const menu = document.getElementById('mobile-menu');
-        btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
-        });
-
-        // Cerrar menú al hacer clic en un link
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => menu.classList.add('hidden'));
-        });
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                
-                e.preventDefault();
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    targetElement.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
-
-    <script>
-    (function () {
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str == null ? '' : String(str);
-            return div.innerHTML;
-        }
-
-        fetch('https://api.chambamax.com/api/workers/recent')
-            .then(function (res) { return res.json(); })
-            .then(function (items) {
-                if (!Array.isArray(items) || items.length === 0) return;
-
-                const track = document.getElementById('recent-ticker-track');
-                const section = document.getElementById('recent-ticker');
-                if (!track || !section) return;
-
-                const pills = items.map(function (item) {
-                    const oficioName = escapeHtml(item.oficio.name);
-                    const place = item.city ? ' en ' + escapeHtml(item.city) : '';
-                    const href = item.oficio.slug === 'transportador'
-                        ? 'transportadores.html'
-                        : item.oficio.slug === 'instalador'
-                        ? 'instaladores.html'
-                        : 'buscar.html?oficio=' + encodeURIComponent(item.oficio.slug);
-                    return (
-                        '<a href="' + href + '" class="inline-flex items-center gap-2 bg-slate-800 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-amber-500 hover:text-black transition-colors">' +
-                        '<span>' + escapeHtml(item.oficio.emoji || '') + '</span>' +
-                        '<span>Nuevo ' + oficioName + place + ' — ¡Contrátalo!</span>' +
-                        '</a>'
-                    );
-                }).join('');
-
-                track.innerHTML = pills + pills;
-                section.classList.remove('hidden');
-            })
-            .catch(function () {});
-    })();
-    </script>
-
-    <script>
-    (function () {
-        const form = document.getElementById('chambaForm');
-        if (!form) return;
-        const statusEl = document.getElementById('formStatus');
-        const submitBtn = document.getElementById('formSubmitBtn');
-        const oficioSelect = form.querySelector('[data-field="oficio"]');
-        const oficioOtherInput = form.querySelector('[data-field="oficio_other_text"]');
-
-        oficioSelect.addEventListener('change', function () {
-            oficioOtherInput.classList.toggle('hidden', oficioSelect.value !== 'otro');
-        });
-
-        function getLocation(timeoutMs) {
-            return new Promise(function (resolve) {
-                if (!navigator.geolocation) return resolve(null);
-                const timer = setTimeout(function () { resolve(null); }, timeoutMs);
-                navigator.geolocation.getCurrentPosition(
-                    function (pos) {
-                        clearTimeout(timer);
-                        resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude });
-                    },
-                    function () { clearTimeout(timer); resolve(null); },
-                    { enableHighAccuracy: true, timeout: timeoutMs, maximumAge: 300000 }
-                );
-            });
-        }
-
-        function showStatus(message, ok) {
-            statusEl.textContent = message;
-            statusEl.classList.remove('hidden', 'bg-green-500/20', 'text-green-400', 'bg-red-500/20', 'text-red-400');
-            statusEl.classList.add(ok ? 'bg-green-500/20' : 'bg-red-500/20', ok ? 'text-green-400' : 'text-red-400');
-        }
-
-        form.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'ENVIANDO...';
-
-            function get(field) {
-                const el = form.querySelector('[data-field="' + field + '"]');
-                return el ? el.value : '';
-            }
-
-            const payload = {
-                full_name: get('full_name'),
-                email: get('email'),
-                phone: get('phone'),
-                city: get('city'),
-                oficio: get('oficio'),
-                oficio_other_text: get('oficio_other_text'),
-                bio: get('bio'),
-            };
-
-            const loc = await getLocation(8000);
-            if (loc) {
-                payload.lat = loc.lat;
-                payload.lon = loc.lon;
-            }
-
-            const formspreeData = new FormData(form);
-
-            const results = await Promise.allSettled([
-                fetch('https://api.chambamax.com/api/workers', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload),
-                }),
-                fetch(form.action, {
-                    method: 'POST',
-                    headers: { Accept: 'application/json' },
-                    body: formspreeData,
-                }),
-            ]);
-            const dbResult = results[0];
-
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'ENVIAR MI REGISTRO';
-
-            const dbOk = dbResult.status === 'fulfilled' && dbResult.value.ok;
-
-            if (dbOk) {
-                showStatus('✅ ¡Listo! Ya quedas registrado y te van a poder encontrar cerca de ti.', true);
-                form.reset();
-                oficioOtherInput.classList.add('hidden');
-            } else {
-                let errMsg = 'No pudimos guardar tu registro, intenta de nuevo o escríbenos por WhatsApp.';
-                if (dbResult.status === 'fulfilled') {
-                    try {
-                        const body = await dbResult.value.json();
-                        if (body && body.error) errMsg = body.error;
-                    } catch (_) {}
-                }
-                showStatus('⚠️ ' + errMsg, false);
-            }
-        });
-    })();
-    </script>
-<script>window.CHATBOT_API_URL="https://64-177-86-97.sslip.io/api/chat";</script><script src="https://64-177-86-97.sslip.io/widget.js"></script></body>
+<script>window.CHATBOT_API_URL="https://64-177-86-97.sslip.io/api/chat";</script><script src="https://64-177-86-97.sslip.io/widget.js"></script>
+</body>
 </html>
