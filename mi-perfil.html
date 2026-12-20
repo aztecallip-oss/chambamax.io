@@ -106,7 +106,7 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:10px 0 40px}
       <div class="pref"><span>chambamax.com/</span><input id="apodo" required minlength="3" maxlength="30" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="juan-plomero"></div>
     </label>
     <p class="msg" id="mApodo"></p>
-    <label>Tu frase <small>Lo primero que leen. Ej. "Plomero con 15 años, llego el mismo día".</small><input id="titular" maxlength="90"></label>
+    <label>Tu frase <small>Lo primero que leen (se muestra con Premium). Ej. "Plomero con 15 años, llego el mismo día".</small><input id="titular" maxlength="90"></label>
     <label>Zona donde trabajas<input id="zona" maxlength="100" placeholder="Texcoco, Chiconcuac, San Vicente…"></label>
     <label>Años de experiencia<input id="anios" type="number" min="0" max="70" inputmode="numeric"></label>
     <label>Lo que sabes hacer <small>Separa con comas. Ej. fugas, boiler, tinacos, drenaje</small><input id="habilidades" maxlength="400"></label>
@@ -139,7 +139,7 @@ footer{text-align:center;font-size:13px;opacity:.7;padding:10px 0 40px}
 
   <div class="card" id="premiumCard">
     <h2>Premium <span class="estado" id="estadoPremium"></span></h2>
-    <p style="margin:0">Insignia de verificado, sales primero en las búsquedas, hasta 12 fotos de tus trabajos y muy pronto tu correo <b>tu-apodo@chambamax.com</b>.</p>
+    <p style="margin:0">Tu página completa: <b>fotos de tus trabajos</b> (hasta 12), <b>tu frase</b> y la insignia <b>⭐ Premium</b>. Además <b>sales primero en las búsquedas</b> de tu zona y muy pronto tienes tu correo <b>tu-apodo@chambamax.com</b>.</p>
     <div id="pagar">
       <div class="row">
         <a class="btn dark stripe" data-base="https://buy.stripe.com/eVq3cw5v131e0JYgr3cjS0g">$149 al mes con tarjeta</a>
@@ -224,7 +224,7 @@ function pintar(p){
     $('horario').value=p.horario||'';$('bio').value=p.bio||'';$('fPerfilDatos').dataset.lleno=1;
   }
   $('lRef').hidden=Boolean(p.referido_por);
-  $('fotosInfo').textContent='Llevas '+p.fotos.length+' de '+p.max_fotos+' fotos.'+(p.premium?'':' Con Premium puedes subir hasta 12.');
+  $('fotosInfo').textContent='Llevas '+p.fotos.length+' de '+p.max_fotos+' fotos.'+(p.premium?' Se ven en tu página.':' Ya puedes subirlas, pero en tu página se muestran solo con Premium (hasta 12).');
   $('galeria').innerHTML='';
   p.fotos.forEach(function(f){
     var fig=document.createElement('figure');
