@@ -93,6 +93,13 @@ nav .btn{flex:none;min-height:44px}
 .free{background:linear-gradient(#bfeee9,#8fdcd4)}.free .name{background:var(--teal)}.free .big{color:#5fd0c5}
 .prem{background:linear-gradient(#ffd9b8,#ffb877)}.prem .name{background:var(--orange)}.prem .big{color:#ff9a3d}
 .small{font-size:13px;opacity:.75;text-align:center;margin:14px auto 0;max-width:46em}
+.small a{color:inherit;font-weight:800}
+.paybtns{display:grid;gap:10px;width:100%;margin-top:auto}
+.paybtns .btn{white-space:normal;text-align:center}
+.btn.ghostdark{background:transparent;color:#10183a;box-shadow:inset 0 0 0 2px #10183a}
+.premok{position:fixed;inset:78px 12px auto;z-index:50;max-width:560px;margin:0 auto;background:var(--teal);color:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 14px 34px #0006;font-weight:700}
+.premok b{display:block;font-size:20px}.premok .btn{margin-top:10px}
+.premok button{position:absolute;top:8px;right:12px;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
 
 .story{background:var(--blue);color:#fff}
 .story .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:start}
@@ -345,10 +352,14 @@ footer .fine{grid-column:1/-1;text-align:center;font-size:13px;opacity:.8;margin
         <p class="big">$149<sup>MXN/mes</sup></p>
         <span class="unit">o $1,490 al año (2 meses gratis)</span>
         <ul><li>Todo lo del Estándar</li><li>Insignia de perfil verificado (revisamos tu INE)</li><li>Sales primero en las búsquedas</li><li>Fotos de tus trabajos y reseñas</li></ul>
-        <a class="btn" href="https://wa.me/525642472573?text=Hola%2C%20quiero%20el%20perfil%20Premium%20verificado%20de%20ChambaMax">Quiero Premium</a>
+        <div class="paybtns">
+          <a class="btn dark stripe" href="https://buy.stripe.com/eVq3cw5v131e0JYgr3cjS0g">$149 al mes con tarjeta</a>
+          <a class="btn dark stripe" href="https://buy.stripe.com/00wcN6e1x1Xa50eeiVcjS0f">$1,490 al año · tarjeta u OXXO</a>
+          <a class="btn ghostdark stripe" href="https://buy.stripe.com/dRm6oIf5B8ly78mfmZcjS0h">Pagar 1 mes en OXXO ($149)</a>
+        </div>
       </article>
     </div>
-    <p class="small">Pagas en OXXO, con tarjeta o por transferencia: te mandamos tu liga de pago por WhatsApp. ¿Te recomendó un vendedor? Dale su número (V-…).</p>
+    <p class="small">Precios con IVA incluido. Con tarjeta se cobra solo cada mes y lo cancelas cuando quieras. En OXXO pagas en efectivo con la ficha que te llega por correo; tu Premium se activa al día hábil siguiente. ¿Te recomendó un vendedor? Pon su número (V-…) al pagar. ¿Dudas? <a href="https://wa.me/525642472573?text=Hola%2C%20quiero%20el%20perfil%20Premium%20verificado%20de%20ChambaMax">Escríbenos por WhatsApp</a>.</p>
   </div>
 </section>
 
@@ -558,6 +569,21 @@ $('f').addEventListener('submit',async e=>{
   else say((err||'No pudimos guardar tu registro.')+' Intenta de nuevo o regístrate por WhatsApp al 56 4247 2573.','err');
 });
 }
+</script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), v=(q.get('v')||'').toUpperCase().trim();
+  if(/^V-\d{1,6}$/.test(v)){try{localStorage.setItem('cmx_vendedor',v)}catch(e){}}
+  else{try{v=localStorage.getItem('cmx_vendedor')||''}catch(e){v=''}}
+  if(v){document.querySelectorAll('a.stripe').forEach(function(a){a.href=a.href.split('?')[0]+'?client_reference_id='+encodeURIComponent(v)})}
+  document.querySelectorAll('a.stripe').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','begin_checkout',{item_name:a.textContent.trim(),vendedor:v||'ninguno'})})});
+  if(q.get('premium')==='ok'){
+    if(window.gtag)gtag('event','purchase',{item_name:'Premium'});
+    var d=document.createElement('div');d.className='premok';d.setAttribute('role','status');
+    d.innerHTML='<button aria-label="Cerrar">×</button><b>¡Gracias! Tu pago de Premium quedó.</b>Para poner tu insignia de verificado mándanos por WhatsApp una foto de tu INE y el teléfono con el que te registraste.<br><a class="btn wa" href="https://wa.me/525642472573?text=Hola%2C%20ya%20pagu%C3%A9%20mi%20Premium%20de%20ChambaMax.%20Te%20mando%20mi%20INE.">Mandar mi INE por WhatsApp</a>';
+    d.querySelector('button').onclick=function(){d.remove()};document.body.appendChild(d);
+  }
+})();
 </script>
 <script>window.CHATBOT_API_URL="https://64-177-86-97.sslip.io/api/chat";</script><script src="https://64-177-86-97.sslip.io/widget.js"></script>
 </body>
